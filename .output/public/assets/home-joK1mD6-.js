@@ -1,0 +1,1 @@
+import{o as e}from"./matchContext-CL_VVrKh.js";import{a as t,i as n}from"./i18n-CBFXSqgi.js";var r=e();function i(){let{t:e}=n();return(0,r.jsxs)(`div`,{children:[(0,r.jsx)(`h1`,{children:`דף הבית של SUPER AI`}),(0,r.jsx)(`p`,{children:`ברוכים הבאים לבינה המלאכותית בעברית`}),(0,r.jsx)(t,{to:`/chat`,className:`btn btn-primary`,children:`פתח צ'אט`})]})}export{i as component};
