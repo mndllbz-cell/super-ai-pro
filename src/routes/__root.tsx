@@ -8,9 +8,12 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
+import type { AppLang } from "@/lib/i18n";
+import { LanguageProvider, getSavedLanguage } from "@/lib/i18n";
+import { ThemeProvider } from "@/lib/theme";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -44,15 +47,32 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
+  const msg = error instanceof Error ? error.message : String(error);
+  const stack = error instanceof Error ? error.stack : undefined;
+
+  // Report the error to the server log for debugging
+  useEffect(() => {
+    void fetch("/api/debug-error", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: msg, stack }),
+    }).catch(() => {
+      // Ignore fetch errors
+    });
+  }, [msg, stack]);
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+      <div className="max-w-md text-center border border-border rounded-xl bg-card p-6">
+        <h1 className="text-xl font-semibold tracking-tight text-destructive">
           This page didn't load
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{msg}</p>
+        {stack && (
+          <pre className="mt-4 w-full text-left overflow-auto text-[10px] text-muted-foreground">
+            {stack.split("\n").slice(0, 8).join("\n")}
+          </pre>
+        )}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -112,8 +132,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const [htmlLang, setHtmlLang] = useState<AppLang>("he");
+  const [htmlDir, setHtmlDir] = useState<"rtl" | "ltr">("rtl");
+
+  useEffect(() => {
+    const { lang, dir } = getSavedLanguage();
+    setHtmlLang(lang);
+    setHtmlDir(dir);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dir;
+  }, []);
+
   return (
-    <html lang="he" dir="rtl" className="dark">
+    <html lang={htmlLang} dir={htmlDir} className="dark">
       <head>
         <HeadContent />
       </head>
@@ -139,9 +170,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <Toaster position="top-center" />
+      <ThemeProvider>
+        <LanguageProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <Toaster position="top-center" />
+        </LanguageProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

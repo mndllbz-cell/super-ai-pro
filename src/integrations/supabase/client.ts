@@ -54,12 +54,11 @@ function createSupabaseClient() {
 
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     const missing = [
-      ...(!SUPABASE_URL ? ['SUPABASE_URL'] : []),
-      ...(!SUPABASE_PUBLISHABLE_KEY ? ['SUPABASE_PUBLISHABLE_KEY'] : []),
+      ...(!SUPABASE_URL ? ['VITE_SUPABASE_URL'] : []),
+      ...(!SUPABASE_PUBLISHABLE_KEY ? ['VITE_SUPABASE_PUBLISHABLE_KEY'] : []),
     ];
-    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Connect Supabase in Lovable Cloud.`;
-    console.error(`[Supabase] ${message}`);
-    throw new Error(message);
+    console.error(`[Supabase] Missing environment variable(s): ${missing.join(', ')}. Connect Supabase in Lovable Cloud.`);
+    return null;
   }
 
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -74,14 +73,40 @@ function createSupabaseClient() {
   });
 }
 
-let _supabase: ReturnType<typeof createSupabaseClient> | undefined;
+// A no-op fallback used when Supabase env vars are missing, so the app
+// still mounts without crashing on the client. Any invoked method throws
+// a clear, friendly error instead of an unhandled initialization failure.
+const NOOP_ERROR_MESSAGE =
+  "Supabase is not configured. Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. " +
+  "Connect Supabase in Lovable Cloud to enable chat, auth, and studio features.";
+
+// A no-op fallback with the same shape as SupabaseClient so TypeScript stays happy.
+// Any invoked method throws a clear error at runtime instead of crashing at init.
+const noopSupabase = {
+  auth: {
+    getUser: () => { throw new Error(NOOP_ERROR_MESSAGE); },
+    getSession: () => { throw new Error(NOOP_ERROR_MESSAGE); },
+    signOut: () => { throw new Error(NOOP_ERROR_MESSAGE); },
+    onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+  },
+  from: () => {
+    throw new Error(NOOP_ERROR_MESSAGE);
+  },
+} as unknown as ReturnType<typeof createSupabaseClient>;
+
+// Initialize the client at module load time (lazy enough to not block SSR).
+// If Supabase env vars are missing, fall back to the no-op client so the app
+// mounts without crashing. Individual calls will throw a clear error.
+type SupabaseClient = NonNullable<ReturnType<typeof createSupabaseClient>>;
+let _supabase: SupabaseClient = noopSupabase as unknown as SupabaseClient;
+try {
+  const client = createSupabaseClient();
+  if (client) _supabase = client;
+} catch {
+  // Supabase client creation failed (e.g. missing env vars) — keep no-op fallback.
+}
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
-export const supabase = new Proxy({} as ReturnType<typeof createSupabaseClient>, {
-  get(_, prop, receiver) {
-    if (!_supabase) _supabase = createSupabaseClient();
-    return Reflect.get(_supabase, prop, receiver);
-  },
-});
+export const supabase: SupabaseClient = _supabase;
 

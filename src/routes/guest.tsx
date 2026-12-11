@@ -11,6 +11,11 @@ import { generateClientImage } from "@/lib/image-generation";
 import { detectChatCreationIntent, extractHtml } from "@/lib/studio";
 import type { LiveBuilderKind } from "@/components/studio/LiveCodePreview";
 import { toast } from "sonner";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { TopControls } from "@/components/app/TopControls";
+import { useLanguage } from "@/lib/i18n";
+import { Plus, History, LogOut, Wand2, User } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/guest")({
   head: () => ({ meta: [
@@ -43,10 +48,12 @@ function GuestPage() {
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<ChatMode>("fast");
   const [enhancing, setEnhancing] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const sent = msgs.filter((m) => m.role === "user").length;
   const left = GUEST_MESSAGE_LIMIT - sent;
+  const { t } = useLanguage();
   useEffect(() => { endRef.current?.scrollIntoView(); }, [msgs]);
 
   async function enhancePrompt() {
@@ -208,9 +215,39 @@ function GuestPage() {
 
   return (
     <div className="flex h-dvh flex-col bg-aura">
+      <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+        <SheetContent side="right" className="w-72 bg-sidebar p-0 select-none">
+          <SheetTitle className="sr-only">{t.historyAndMenu}</SheetTitle>
+          <div className="flex h-full flex-col gap-3 p-3">
+            <div className="flex items-center justify-between gap-2 px-2 py-2">
+              <Logo />
+            </div>
+            <Button asChild className="justify-start bg-gold text-primary-foreground hover:opacity-90 transition-colors" onClick={() => setSidebarOpen(false)}>
+              <Link to="/chat"><Plus className="size-4" /> {t.newChat}</Link>
+            </Button>
+            <nav className="grid gap-1 text-sm">
+              <Link to="/create" onClick={() => setSidebarOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-start hover:bg-sidebar-accent transition-colors">
+                <Wand2 className="size-4 text-primary" /> {t.createStudio}
+              </Link>
+            </nav>
+            <div className="mt-2 px-3 text-xs font-medium text-muted-foreground">{t.chatHistory}</div>
+            <div className="-mx-1 flex-1 overflow-y-auto px-1">
+              <p className="px-3 py-2 text-sm text-muted-foreground">{t.noChatsYet}</p>
+            </div>
+            <div className="mt-auto pt-3 border-t border-sidebar-border">
+              <Button variant="ghost" className="justify-start w-full text-start text-muted-foreground transition-colors" onClick={() => setSidebarOpen(false)}>
+                <LogOut className="size-4" /> {t.signOut}
+              </Button>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
       <header className="flex items-center justify-between border-b border-border px-4 py-3">
         <Link to="/guest" aria-label="SUPER AI — התנסות"><Logo /></Link>
-        <Button asChild size="sm" variant="ghost"><Link to="/auth">הרשמה / התחברות</Link></Button>
+        <div className="flex items-center gap-2">
+          <TopControls onOpenMenu={() => setSidebarOpen(true)} />
+          <Button asChild size="sm" variant="ghost"><Link to="/auth">הרשמה / התחברות</Link></Button>
+        </div>
       </header>
       <div className="bg-secondary/50 px-4 py-2 text-center text-xs text-muted-foreground">
         מצב התנסות: השיחה לא נשמרת ותימחק ביציאה מהדף. נותרו {Math.max(left, 0)} מתוך {GUEST_MESSAGE_LIMIT} הודעות.

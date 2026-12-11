@@ -23,6 +23,21 @@ export function languageName(lang: AppLang): string {
   return LANGUAGES.find((item) => item.code === lang)?.label ?? "עברית";
 }
 
+/**
+ * קורא את השפה השמורה מהאחסון בדפדפן (ללא ניצוץ של שינוי כיוון בזמן ההידרציה).
+ * ברירת מחדל: עברית עם כיוון RTL.
+ */
+export function getSavedLanguage(): { lang: AppLang; dir: "rtl" | "ltr" } {
+  if (typeof window === "undefined") return { lang: "he", dir: "rtl" };
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (isAppLang(saved)) return { lang: saved, dir: languageDirection(saved) };
+  } catch {
+    // Ignore storage access restrictions
+  }
+  return { lang: "he", dir: "rtl" };
+}
+
 export type Translations = {
   // Navigation & Shell
   newChat: string;

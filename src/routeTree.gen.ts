@@ -19,6 +19,7 @@ import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/c
 import { Route as AuthenticatedCreateRouteImport } from './routes/_authenticated/create'
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiDebugErrorRouteImport } from './routes/api/debug-error'
 import { Route as ApiGuestChatRouteImport } from './routes/api/guest-chat'
 import { Route as ApiStudioRouteImport } from './routes/api/studio'
 
@@ -71,6 +72,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDebugErrorRoute = ApiDebugErrorRouteImport.update({
+  id: '/api/debug-error',
+  path: '/api/debug-error',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiGuestChatRoute = ApiGuestChatRouteImport.update({
   id: '/api/guest-chat',
   path: '/api/guest-chat',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/create': typeof AuthenticatedCreateRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/debug-error': typeof ApiDebugErrorRoute
   '/api/guest-chat': typeof ApiGuestChatRoute
   '/api/studio': typeof ApiStudioRoute
 }
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/create': typeof AuthenticatedCreateRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/debug-error': typeof ApiDebugErrorRoute
   '/api/guest-chat': typeof ApiGuestChatRoute
   '/api/studio': typeof ApiStudioRoute
 }
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/_authenticated/create': typeof AuthenticatedCreateRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/debug-error': typeof ApiDebugErrorRoute
   '/api/guest-chat': typeof ApiGuestChatRoute
   '/api/studio': typeof ApiStudioRoute
 }
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/upgrade'
     | '/api/chat'
+    | '/api/debug-error'
     | '/api/guest-chat'
     | '/api/studio'
   fileRoutesByTo: FileRoutesByTo
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/upgrade'
     | '/api/chat'
+    | '/api/debug-error'
     | '/api/guest-chat'
     | '/api/studio'
   id:
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/_authenticated/create'
     | '/_authenticated/upgrade'
     | '/api/chat'
+    | '/api/debug-error'
     | '/api/guest-chat'
     | '/api/studio'
   fileRoutesById: FileRoutesById
@@ -173,6 +185,7 @@ export interface RootRouteChildren {
   GuestRoute: typeof GuestRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiDebugErrorRoute: typeof ApiDebugErrorRoute
   ApiGuestChatRoute: typeof ApiGuestChatRoute
   ApiStudioRoute: typeof ApiStudioRoute
 }
@@ -249,6 +262,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/debug-error': {
+      id: '/api/debug-error'
+      path: '/api/debug-error'
+      fullPath: '/api/debug-error'
+      preLoaderRoute: typeof ApiDebugErrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/guest-chat': {
       id: '/api/guest-chat'
       path: '/api/guest-chat'
@@ -290,6 +310,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuestRoute: GuestRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiDebugErrorRoute: ApiDebugErrorRoute,
   ApiGuestChatRoute: ApiGuestChatRoute,
   ApiStudioRoute: ApiStudioRoute,
 }

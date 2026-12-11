@@ -9,6 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/app/Logo";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { TopControls } from "@/components/app/TopControls";
+import { useLanguage } from "@/lib/i18n";
+import { Plus, History, LogOut, Wand2, User } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -36,10 +41,17 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [reset, setReset] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { t } = useLanguage();
   useEffect(() => {
-    void supabase.auth.getUser().then(({ data }) => {
-      if (data.user) void navigate({ to: "/chat" });
-    });
+    (async () => {
+      try {
+        const { data } = await supabase.auth.getUser();
+        if (data.user) void navigate({ to: "/chat" });
+      } catch {
+        // Supabase not configured or no session — stay on the auth page
+      }
+    })();
   }, [navigate]);
 
   async function submit(e: React.FormEvent) {
@@ -78,8 +90,38 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-aura px-4">
+      <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+        <SheetContent side="right" className="w-72 bg-sidebar p-0 select-none">
+          <SheetTitle className="sr-only">{t.historyAndMenu}</SheetTitle>
+          <div className="flex h-full flex-col gap-3 p-3">
+            <div className="flex items-center justify-between gap-2 px-2 py-2">
+              <Logo />
+            </div>
+            <Button asChild className="justify-start bg-gold text-primary-foreground hover:opacity-90 transition-colors" onClick={() => setSidebarOpen(false)}>
+              <Link to="/chat"><Plus className="size-4" /> {t.newChat}</Link>
+            </Button>
+            <nav className="grid gap-1 text-sm">
+              <Link to="/create" onClick={() => setSidebarOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-start hover:bg-sidebar-accent transition-colors">
+                <Wand2 className="size-4 text-primary" /> {t.createStudio}
+              </Link>
+            </nav>
+            <div className="mt-2 px-3 text-xs font-medium text-muted-foreground">{t.chatHistory}</div>
+            <div className="-mx-1 flex-1 overflow-y-auto px-1">
+              <p className="px-3 py-2 text-sm text-muted-foreground">{t.noChatsYet}</p>
+            </div>
+            <div className="mt-auto pt-3 border-t border-sidebar-border">
+              <Button variant="ghost" className="justify-start w-full text-start text-muted-foreground transition-colors" onClick={() => setSidebarOpen(false)}>
+                <LogOut className="size-4" /> {t.signOut}
+              </Button>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
       <div className="w-full max-w-sm rounded-3xl border border-border bg-card/80 p-7 shadow-gold backdrop-blur">
-        <Link to="/" className="mb-6 flex justify-center"><Logo /></Link>
+        <div className="flex items-center justify-between mb-6">
+          <Link to="/" className="flex justify-center"><Logo /></Link>
+          <TopControls onOpenMenu={() => setSidebarOpen(true)} />
+        </div>
         {sent ? (
           <p className="text-center text-muted-foreground">
             שלחנו אליכם אימייל לאישור החשבון. לחצו על הקישור שבו כדי להתחבר.
