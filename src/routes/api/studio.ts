@@ -49,6 +49,30 @@ export const Route = createFileRoute("/api/studio")({
         if (kind !== "image" && !openRouterKey) return json(503, "missing_openrouter_key");
 
         if (kind === "enhance") {
+          // Determine if user is admin for model override
+          let modelOverride: typeof OPENROUTER_TEXT_MODELS | undefined = undefined;
+          const authHeader = request.headers.get("authorization");
+          if (authHeader?.startsWith("Bearer ")) {
+            try {
+              const supa = createClient<Database>(url, key, {
+                global: { headers: { Authorization: auth } },
+                auth: { persistSession: false, autoRefreshToken: false },
+              });
+              const { data: userData } = await supa.auth.getUser(auth.slice(7));
+              if (!userData.error && userData.data.user) {
+                const { data: adminRole } = await supabase
+                  .from("user_roles")
+                  .select("role")
+                  .eq("user_id", userData.data.user.id)
+                  .eq("role", "admin")
+                  .maybeSingle();
+                if (adminRole?.role === "admin") {
+                  modelOverride = OPENROUTER_TEXT_MODELS;
+                }
+              }
+            } catch {}
+          }
+
           try {
             const aiRes = await openRouterStream(
               openRouterKey!,
@@ -58,6 +82,7 @@ export const Route = createFileRoute("/api/studio")({
               ],
               false,
               request.signal,
+              modelOverride,
             );
             let enhanced = "";
             for await (const delta of openRouterText(aiRes)) enhanced += delta;

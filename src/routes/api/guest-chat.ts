@@ -3,6 +3,7 @@ import { z } from "zod";
 import { GUEST_MAX_CHARS, GUEST_MESSAGE_LIMIT, guestCanSend } from "@/lib/guest";
 import { chatAttachmentSchema, MAX_TEXT_FILE_CHARS } from "@/lib/chat-attachments";
 import { realtimeContext } from "@/lib/realtime-context";
+import { createClient } from "@/integrations/supabase/client";
 import { openRouterStream, openRouterText, providerError, type OpenRouterMessage } from "@/lib/openrouter";
 import { promptEnhancerInstructions, superAiSystemPrompt } from "@/lib/super-ai-prompt";
 
@@ -41,6 +42,27 @@ export const Route = createFileRoute("/api/guest-chat")({
         const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
         if (throttled(ip)) return json(429, "rate_limit");
 
+        // Determine if user is admin for model override
+        let modelOverride: typeof OPENROUTER_TEXT_MODELS | undefined = undefined;
+        const authHeader = request.headers.get("authorization");
+        if (authHeader?.startsWith("Bearer ")) {
+          try {
+            const userData = await supabase.auth.getUser(authHeader.slice(7));
+            if (!userData.error && userData.data.user) {
+              const { data: adminRole } = await supabase
+                .from("user_roles")
+                .select("role")
+                .eq("user_id", userData.data.user.id)
+                .eq("role", "admin")
+                .maybeSingle();
+              if (adminRole?.role === "admin") {
+                // Admin can use any model, but we still use the free tier list
+                modelOverride = OPENROUTER_TEXT_MODELS;
+              }
+            }
+          } catch {}
+        }
+
         if (parsed.data.enhanceOnly) {
           try {
             const target = parsed.data.targetKind ?? (parsed.data.mode === "builder" ? "builder" : "chat");
@@ -52,6 +74,7 @@ export const Route = createFileRoute("/api/guest-chat")({
               ],
               false,
               request.signal,
+              modelOverride,
             );
             let enhanced = "";
             for await (const delta of openRouterText(aiRes)) enhanced += delta;

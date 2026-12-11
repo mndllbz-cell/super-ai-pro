@@ -1,6 +1,6 @@
 import { r as __toESM } from "../_runtime.mjs";
 import { t as createClient } from "../_libs/supabase__supabase-js.mjs";
-import { t as supabase } from "./client-CQuGXNsB.mjs";
+import { t as supabase$1 } from "./client-CQuGXNsB.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { i as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-collection+[...].mjs";
@@ -15,7 +15,7 @@ import { n as array, o as object, r as boolean, s as string, t as _enum } from "
 import { i as extractHtml, n as chatAttachmentSchema, t as MAX_TEXT_FILE_CHARS } from "./studio-Br1nkbQ0.mjs";
 import { n as guestCanSend, t as GUEST_MAX_CHARS } from "./guest-BHSTXfe2.mjs";
 import processModule from "node:process";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-qXxxqW_-.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-B8Fjf9be.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var Toaster$1 = ({ ...props }) => {
@@ -231,7 +231,7 @@ function RootComponent() {
 	const { queryClient } = Route$12.useRouteContext();
 	const router = useRouter();
 	(0, import_react.useEffect)(() => {
-		const { data } = supabase.auth.onAuthStateChange((event) => {
+		const { data } = supabase$1.auth.onAuthStateChange((event) => {
 			if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
 			router.invalidate();
 			if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
@@ -276,7 +276,7 @@ var Route$10 = createFileRoute("/_authenticated")({
 	ssr: false,
 	beforeLoad: async () => {
 		try {
-			const { data } = await supabase.auth.getUser();
+			const { data } = await supabase$1.auth.getUser();
 			if (!data.user) throw redirect({ to: "/auth" });
 		} catch (err) {
 			if (err instanceof Error && err.message.includes("Supabase is not configured")) throw redirect({ to: "/auth" });
@@ -514,12 +514,16 @@ async function realtimeContext(message, tavilyKey) {
 	if (!items.length) return `התאריך והשעה בישראל: ${time}. חיפוש החדשות החי לא החזיר מידע מאומת. ענה שאין לך תשובה מאומתת כרגע כדי לא להטעות; אל תמציא חדשות או מקורות.`;
 	return `התאריך והשעה בישראל: ${time}.\nלהלן תוצאות חיפוש חיות מ-Tavily. בכל טענה עדכנית השתמש אך ורק במידע הזה וצרף קישורי Markdown למקורות הרלוונטיים. אל תוסיף עובדות שלא נמצאות בתוצאות, ואם הן לא עונות על השאלה ענה: 'אין לי תשובה מאומתת לכך כרגע, כדי לא להטעות אותך'.\n\n${items.map((item, index) => `${index + 1}. ${item.title}\nקישור: ${item.url}\nתקציר מהמקור: ${item.content || "אין תקציר"}\nפורסם: ${item.published_date || "לא צוין"}`).join("\n\n")}`;
 }
-var OPENROUTER_TEXT_MODELS = [
+/** Free tier text models ordered by preference (strongest first). */
+var OPENROUTER_TEXT_MODELS$1 = [
+	"nvidia/nemotron-3-ultra-550b-a55b:free",
 	"google/gemma-4-31b-it:free",
-	"google/gemma-3-27b-it:free",
-	"meta-llama/llama-3.3-70b-instruct:free",
-	"nvidia/nemotron-3-ultra-550b-a55b:free"
+	"nvidia/nemotron-3.5-lightning:free",
+	"meta/muse-ember-1.1:free",
+	"nvidia/nemotron-3.5-super-vl:free",
+	"openrouter/free"
 ];
+/** Multimodal model for image understanding. */
 var OPENROUTER_MULTIMODAL_MODEL = "meta/muse-ember-1.1:free";
 var ProviderError = class extends Error {
 	status;
@@ -528,7 +532,8 @@ var ProviderError = class extends Error {
 		this.status = status;
 	}
 };
-async function openRouterStream(apiKey, messages, multimodal = false, signal) {
+async function openRouterStream(apiKey, messages, multimodal = false, signal, modelOverride) {
+	const models = modelOverride ?? OPENROUTER_TEXT_MODELS$1;
 	const payload = {
 		messages,
 		stream: true
@@ -539,23 +544,43 @@ async function openRouterStream(apiKey, messages, multimodal = false, signal) {
 			id: "file-parser",
 			pdf: { engine: "pdf-text" }
 		}];
-	} else payload["models"] = OPENROUTER_TEXT_MODELS;
-	const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-		method: "POST",
-		headers: {
-			authorization: `Bearer ${apiKey}`,
-			"content-type": "application/json"
-		},
-		body: JSON.stringify(payload),
-		...signal ? { signal } : {}
-	});
-	if (!response.ok) {
-		const detail = await response.text();
-		console.error("OpenRouter request rejected", response.status, detail.slice(0, 500));
-		throw new ProviderError("openrouter_error", response.status);
+	} else payload["models"] = models;
+	const retryDelay = (attempt) => Math.min(1e3 * 2 ** attempt, 5e3);
+	for (let attempt = 0; attempt < models.length; attempt++) {
+		const model = models[attempt];
+		try {
+			payload["model"] = model;
+			const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+				method: "POST",
+				headers: {
+					authorization: `Bearer ${apiKey}`,
+					"content-type": "application/json"
+				},
+				body: JSON.stringify(payload),
+				...signal ? { signal } : {}
+			});
+			if (!response.ok) {
+				const status = response.status;
+				const detail = await response.text();
+				console.error(`OpenRouter model ${model} rejected`, status, detail.slice(0, 500));
+				if (attempt < models.length - 1 && (status === 429 || status === 503)) {
+					await new Promise((r) => setTimeout(r, retryDelay(attempt)));
+					continue;
+				}
+				throw new ProviderError("openrouter_error", status);
+			}
+			if (!response.body) throw new ProviderError("empty_stream");
+			return response;
+		} catch (error) {
+			const providerErr = error instanceof ProviderError ? error : new ProviderError(String(error), 502);
+			if (attempt < models.length - 1 && (providerErr.status === 429 || providerErr.status === 503)) {
+				await new Promise((r) => setTimeout(r, retryDelay(attempt)));
+				continue;
+			}
+			throw providerErr;
+		}
 	}
-	if (!response.body) throw new ProviderError("empty_stream");
-	return response;
+	throw new ProviderError("all_models_unavailable", 503);
 }
 async function* openRouterText(response) {
 	if (!response.body) return;
@@ -766,9 +791,23 @@ var Route$3 = createFileRoute("/api/chat")({ server: { handlers: { POST: async (
 			content: latest
 		}
 	];
+	let modelOverride = void 0;
+	if (request.headers.get("authorization")?.startsWith("Bearer ")) try {
+		const { data: userData } = await createClient(url, key, {
+			global: { headers: { Authorization: auth } },
+			auth: {
+				persistSession: false,
+				autoRefreshToken: false
+			}
+		}).auth.getUser(auth.slice(7));
+		if (!userData.error && userData.data.user) {
+			const { data: adminRole } = await supabase.from("user_roles").select("role").eq("user_id", userData.data.user.id).eq("role", "admin").maybeSingle();
+			if (adminRole?.role === "admin") modelOverride = OPENROUTER_TEXT_MODELS;
+		}
+	} catch {}
 	let aiResponse;
 	try {
-		aiResponse = await openRouterStream(openRouterKey, messages, Boolean(attachment), request.signal);
+		aiResponse = await openRouterStream(openRouterKey, messages, Boolean(attachment), request.signal, modelOverride);
 	} catch (error) {
 		const result = providerError(error);
 		return json$2(result.status, result.error);
@@ -866,6 +905,15 @@ var Route$1 = createFileRoute("/api/guest-chat")({ server: { handlers: { POST: a
 	const userCount = msgs.filter((message) => message.role === "user").length;
 	if (!parsed.data.enhanceOnly && !guestCanSend(userCount - 1)) return json$1(429, "guest_limit");
 	if (throttled(request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown")) return json$1(429, "rate_limit");
+	let modelOverride = void 0;
+	const authHeader = request.headers.get("authorization");
+	if (authHeader?.startsWith("Bearer ")) try {
+		const userData = await supabase.auth.getUser(authHeader.slice(7));
+		if (!userData.error && userData.data.user) {
+			const { data: adminRole } = await supabase.from("user_roles").select("role").eq("user_id", userData.data.user.id).eq("role", "admin").maybeSingle();
+			if (adminRole?.role === "admin") modelOverride = OPENROUTER_TEXT_MODELS;
+		}
+	} catch {}
 	if (parsed.data.enhanceOnly) try {
 		const aiRes = await openRouterStream(openRouterKey, [{
 			role: "system",
@@ -873,7 +921,7 @@ var Route$1 = createFileRoute("/api/guest-chat")({ server: { handlers: { POST: a
 		}, {
 			role: "user",
 			content: last.content.slice(0, 3e3)
-		}], false, request.signal);
+		}], false, request.signal, modelOverride);
 		let enhanced = "";
 		for await (const delta of openRouterText(aiRes)) enhanced += delta;
 		return Response.json({ enhanced: enhanced.trim() || last.content }, { headers: { "cache-control": "no-store" } });
@@ -1044,23 +1092,39 @@ var Route = createFileRoute("/api/studio")({ server: { handlers: { POST: async (
 	if (!parsed.success) return json(400, "bad_request");
 	const { kind, prompt, size, existingHtml, imageData, targetKind, autoFix } = parsed.data;
 	if (kind !== "image" && !openRouterKey) return json(503, "missing_openrouter_key");
-	if (kind === "enhance") try {
-		const aiRes = await openRouterStream(openRouterKey, [{
-			role: "system",
-			content: promptEnhancerInstructions(targetKind ?? "builder")
-		}, {
-			role: "user",
-			content: prompt
-		}], false, request.signal);
-		let enhanced = "";
-		for await (const delta of openRouterText(aiRes)) enhanced += delta;
-		return Response.json({
-			type: "enhanced",
-			enhanced: enhanced.trim() || prompt
-		}, { headers: { "cache-control": "no-store" } });
-	} catch (error) {
-		const result = providerError(error);
-		return json(result.status, result.error);
+	if (kind === "enhance") {
+		let modelOverride = void 0;
+		if (request.headers.get("authorization")?.startsWith("Bearer ")) try {
+			const { data: userData } = await createClient(url, key, {
+				global: { headers: { Authorization: auth } },
+				auth: {
+					persistSession: false,
+					autoRefreshToken: false
+				}
+			}).auth.getUser(auth.slice(7));
+			if (!userData.error && userData.data.user) {
+				const { data: adminRole } = await supabase.from("user_roles").select("role").eq("user_id", userData.data.user.id).eq("role", "admin").maybeSingle();
+				if (adminRole?.role === "admin") modelOverride = OPENROUTER_TEXT_MODELS;
+			}
+		} catch {}
+		try {
+			const aiRes = await openRouterStream(openRouterKey, [{
+				role: "system",
+				content: promptEnhancerInstructions(targetKind ?? "builder")
+			}, {
+				role: "user",
+				content: prompt
+			}], false, request.signal, modelOverride);
+			let enhanced = "";
+			for await (const delta of openRouterText(aiRes)) enhanced += delta;
+			return Response.json({
+				type: "enhanced",
+				enhanced: enhanced.trim() || prompt
+			}, { headers: { "cache-control": "no-store" } });
+		} catch (error) {
+			const result = providerError(error);
+			return json(result.status, result.error);
+		}
 	}
 	const [{ data: profile }, { data: adminRole }] = await Promise.all([supabase.from("profiles").select("plan").eq("id", userId).maybeSingle(), supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle()]);
 	const plan = planOf(profile?.plan);
