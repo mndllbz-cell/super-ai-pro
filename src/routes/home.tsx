@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useLanguage } from "@/lib/i18n";
+import { BentoGrid } from "@//components/home/BentoGrid";
 
 export const Route = createFileRoute("/home")({
   validateSearch: (s) => ({}),
@@ -16,10 +17,8 @@ export const Route = createFileRoute("/home")({
 function HomePage() {
   const { t } = useLanguage();
   return (
-    <div>
-      <h1>דף הבית של SUPER AI</h1>
-      <p>ברוכים הבאים לבינה המלאכותית בעברית</p>
-      <Link to="/chat" className="btn btn-primary">פתח צ'אט</Link>
+    <div className="min-h-screen bg-background text-foreground">
+      <BentoGrid />
     </div>
   );
 }
