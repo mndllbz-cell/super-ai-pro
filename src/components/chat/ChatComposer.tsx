@@ -72,7 +72,8 @@ export function ChatComposer({
           <div
             role="group"
             aria-label="בחירת מצב שיחה"
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-card/90 p-1 shadow-sm"
+            className=""
+          style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe' }}
           >
             <button
               type="button"
@@ -82,7 +83,7 @@ export function ChatComposer({
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${
                 mode === "fast"
                   ? { backgroundColor: "#1d4ed8", color: "#ffffff" }
-                  : { backgroundColor: "#e2e8f0", color: "#0f172a" }
+                  : { backgroundColor: "#e2e8f0", color: "#1e3a8a" }
               }`}
             >
               <Zap className="size-3.5 text-primary" />
@@ -96,7 +97,7 @@ export function ChatComposer({
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${
                 mode === "builder"
                   ? { backgroundColor: "#1d4ed8", color: "#ffffff" }
-                  : { backgroundColor: "#e2e8f0", color: "#0f172a" }
+                  : { backgroundColor: "#e2e8f0", color: "#1e3a8a" }
               }`}
             >
               <Hammer className="size-3.5" />
@@ -233,7 +234,7 @@ export function ChatComposer({
                 size="icon"
                 title="שליחה"
                 aria-label="שליחה"
-                className="size-11 rounded-full bg-gold text-primary-foreground hover:opacity-90"
+                className="size-11 rounded-full bg-[#1d4ed8] text-white hover:opacity-90"
                 disabled={disabled || enhancing || (!value.trim() && !attachment)}
                 onClick={onSend}
               >

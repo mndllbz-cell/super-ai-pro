@@ -79,7 +79,7 @@ export function ChatMessage({
 
   return (
     <div className="flex gap-3">
-      <div className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-gold">
+      <div className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-[#1d4ed8]">
         <Sparkles className="size-4 text-primary-foreground" />
       </div>
       <div className="min-w-0 max-w-none flex-1 break-words">

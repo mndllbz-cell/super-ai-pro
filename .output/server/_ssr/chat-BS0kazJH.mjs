@@ -7,11 +7,11 @@ import { n as messagesQuery, t as conversationsQuery } from "./chat-queries-CkeG
 import { b as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as toast } from "../_libs/sonner.mjs";
 import { t as AppShell } from "./AppShell-DfDHDzM4.mjs";
-import { t as Route } from "./chat-BUujLi21.mjs";
+import { t as Route } from "./chat-DZ3G1eR-.mjs";
 import { i as extractHtml, o as messageWithAttachment, r as detectChatCreationIntent } from "./studio-Br1nkbQ0.mjs";
 import { i as generateClientImage } from "./image-generation-D9XyaIAi.mjs";
-import { n as ChatMessage, r as ChatWelcome, t as ChatComposer } from "./ChatWelcome-CBjdCp7W.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/chat-D6McW7PA.js
+import { n as ChatMessage, r as ChatWelcome, t as ChatComposer } from "./ChatWelcome-DowdsH30.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/chat-BS0kazJH.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var ERRORS = {

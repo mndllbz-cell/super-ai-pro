@@ -11,12 +11,12 @@ import { n as LanguageProvider, r as getSavedLanguage } from "./i18n-DxxBMpyU.mj
 import { t as ThemeProvider } from "./theme-CCceCwni.mjs";
 import { Gt as redirect, _ as createFileRoute, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRouteWithContext, x as useRouter, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
-import { t as Route$14 } from "./chat-BUujLi21.mjs";
+import { t as Route$14 } from "./chat-DZ3G1eR-.mjs";
 import { n as array, o as object, r as boolean, s as string, t as _enum } from "../_libs/zod.mjs";
 import { i as extractHtml, n as chatAttachmentSchema, t as MAX_TEXT_FILE_CHARS } from "./studio-Br1nkbQ0.mjs";
 import { n as guestCanSend, t as GUEST_MAX_CHARS } from "./guest-BHSTXfe2.mjs";
 import processModule from "node:process";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-CR5ens7a.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CPCHeQwd.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var Toaster$1 = ({ ...props }) => {
@@ -31,7 +31,7 @@ var Toaster$1 = ({ ...props }) => {
 		...props
 	});
 };
-var styles_default = "/assets/styles-DNOJ8v_8.css";
+var styles_default = "/assets/styles-Cj4VRWQt.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -85,7 +85,7 @@ function NotFoundComponent() {
 					className: "mt-6",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						to: "/",
-						className: "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90",
+						className: "inline-flex items-center justify-center rounded-md bg-blue-500 px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-blue-50/90",
 						children: "Go home"
 					})
 				})
@@ -135,7 +135,7 @@ function ErrorComponent({ error, reset }) {
 							router.invalidate();
 							reset();
 						},
-						className: "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90",
+						className: "inline-flex items-center justify-center rounded-md bg-blue-500 px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-blue-50/90",
 						children: "Try again"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 						href: "/",
@@ -312,7 +312,7 @@ var Route$10 = createFileRoute("/auth")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$7, "component")
 });
-var $$splitComponentImporter$6 = () => import("./guest-D_pLMRAM.mjs");
+var $$splitComponentImporter$6 = () => import("./guest-DdYh80uJ.mjs");
 var Route$9 = createFileRoute("/guest")({
 	head: () => ({ meta: [
 		{ title: "התנסות ללא הרשמה — SUPER AI" },

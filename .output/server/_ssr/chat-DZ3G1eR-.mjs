@@ -1,7 +1,7 @@
 import { n as messagesQuery, t as conversationsQuery } from "./chat-queries-CkeGjrWC.mjs";
 import { _ as createFileRoute, g as lazyRouteComponent } from "../_libs/@tanstack/react-router+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/chat-BUujLi21.js
-var $$splitComponentImporter = () => import("./chat-D6McW7PA.mjs");
+//#region node_modules/.nitro/vite/services/ssr/assets/chat-DZ3G1eR-.js
+var $$splitComponentImporter = () => import("./chat-BS0kazJH.mjs");
 var Route = createFileRoute("/_authenticated/chat")({
 	validateSearch: (s) => ({
 		...typeof s["c"] === "string" ? { c: s["c"] } : {},

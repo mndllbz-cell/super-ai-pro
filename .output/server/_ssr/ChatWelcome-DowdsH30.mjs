@@ -8,7 +8,7 @@ import { n as toast } from "../_libs/sonner.mjs";
 import { c as sandboxPreview, i as extractHtml, r as detectChatCreationIntent, s as readChatAttachment } from "./studio-Br1nkbQ0.mjs";
 import { n as LiveCodePreview, r as LiveProjectPlanner, t as CodeBlock } from "./image-generation-D9XyaIAi.mjs";
 import { t as Markdown } from "../_libs/react-markdown+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/ChatWelcome-CBjdCp7W.js
+//#region node_modules/.nitro/vite/services/ssr/assets/ChatWelcome-DowdsH30.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 /** Browser speech-to-text dictation (Hebrew). Groundwork for full voice conversation. */
@@ -77,7 +77,11 @@ function ChatComposer({ value, onChange, onSend, onStop, busy, disabled = false,
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				role: "group",
 				"aria-label": "בחירת מצב שיחה",
-				className: "inline-flex items-center gap-1 rounded-full border border-border bg-card/90 p-1 shadow-sm",
+				className: "",
+				style: {
+					backgroundColor: "#eff6ff",
+					border: "1px solid #bfdbfe"
+				},
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					disabled: busy || disabled,
@@ -88,7 +92,7 @@ function ChatComposer({ value, onChange, onSend, onStop, busy, disabled = false,
 						color: "#ffffff"
 					} : {
 						backgroundColor: "#e2e8f0",
-						color: "#0f172a"
+						color: "#1e3a8a"
 					}}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "size-3.5 text-primary" }), "תשובה מהירה"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -101,7 +105,7 @@ function ChatComposer({ value, onChange, onSend, onStop, busy, disabled = false,
 						color: "#ffffff"
 					} : {
 						backgroundColor: "#e2e8f0",
-						color: "#0f172a"
+						color: "#1e3a8a"
 					}}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hammer, { className: "size-3.5" }), "מצב בונה-על (Super Builder)"]
 				})]
@@ -216,7 +220,7 @@ function ChatComposer({ value, onChange, onSend, onStop, busy, disabled = false,
 							size: "icon",
 							title: "שליחה",
 							"aria-label": "שליחה",
-							className: "size-11 rounded-full bg-gold text-primary-foreground hover:opacity-90",
+							className: "size-11 rounded-full bg-[#1d4ed8] text-white hover:opacity-90",
 							disabled: disabled || enhancing || !value.trim() && !attachment,
 							onClick: onSend,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUp, {})
@@ -674,7 +678,7 @@ function ChatMessage({ role, content, request, streaming = false, builderMode = 
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex gap-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-gold",
+			className: "mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-[#1d4ed8]",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "size-4 text-primary-foreground" })
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "min-w-0 max-w-none flex-1 break-words",
