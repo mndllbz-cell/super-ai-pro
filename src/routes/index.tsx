@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BentoGrid } from "@//components/home/BentoGrid";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
