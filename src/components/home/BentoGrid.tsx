@@ -1,70 +1,21 @@
 import React from "react";
 import { useLanguage } from "@/lib/i18n";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CalendarCheck2, Folder, ImageIcon, Zap } from "lucide-react";
 
 export function BentoGrid() {
   const { t } = useLanguage();
 
-  const cubes = [
-    {
-      id: "chat",
-      title: t.chatCubes,
-      description: t.chatCubesDesc,
-      icon: Zap,
-      color: "primary",
-      onClick: () => window.location.href = "/chat",
-    },
-    {
-      id: "studio",
-      title: t.studioCubes,
-      description: t.studioCubesDesc,
-      icon: Folder,
-      color: "secondary",
-      onClick: () => window.location.href = "/studio",
-    },
-    {
-      id: "image",
-      title: t.imageCubes,
-      description: t.imageCubesDesc,
-      icon: ImageIcon,
-      color: "accent",
-      onClick: () => window.location.href = "/image",
-    },
-    {
-      id: "quick",
-      title: t.quickCubes,
-      description: t.quickCubesDesc,
-      icon: Zap,
-      color: "primary",
-      onClick: () => window.location.href = "/quick-actions",
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-card/80 backdrop-blur px-4 py-6 flex items-center justify-center rtl:pr-6">
-        <h1 className="text-3xl font-display font-bold tracking-tight rtl:text-right">{t.homeTitle}</h1>
-      </header>
-
-      <main className="p-4 rtl:pr-6 rtl:pl-0">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {cubes.map((cube) => (
-            <div
-              key={cube.id}
-              className="group rounded-2xl bg-card/95 border border-border p-5 shadow-sm transition-all hover:border-primary/40 hover:bg-card/98 cursor-pointer rtl:text-right"
-              onClick={cube.onClick}
-            >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors group-hover:bg-primary/10" style={{ color: cube.color }}>
-                <cube.icon className="size-5" />
-              </div>
-              <h3 className="text-lg font-medium text-foreground mb-1">{cube.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{cube.description}</p>
-            </div>
-          ))}
+    <div className="min-h-screen bg-gradient-to-br from-sky-100 via-indigo-100 to-blue-200 overflow-x-hidden">
+      <header className="bg-white/70 backdrop-blur-md border-b border-blue-200/80 px-4 py-6 rtl:pr-6 rtl:pl-0">
+        <div className="flex items-center justify-between max-w-7xl mx-auto">
+          <div className="rtl:text-right"><h1 className="text-xl font-display font-bold text-blue-900 tracking-tight">SUPER AI</h1></div>
+          <div className="flex items-center gap-2 bg-blue-100 rounded-full px-3 py-1.5 text-sm"><span className="text-blue-600 font-medium">20 הודעות נותרו היום</span><span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span></div>
         </div>
-      </main>
-    </div>
+      </header>
+      <main className="max-w-7xl mx-auto px-4 py-8 rtl:pl-0"><div className="text-center rtl:text-right"><span className="inline-block bg-gradient-to-r from-blue-500 to-yellow-400 text-xs font-medium text-white px-3 py-1 rounded-full mb-6">\u2754 הדור הבא של היצירה בעברית</span>
+<h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-blue-900 leading-tight mb-4 rtl:text-right">הבית החכם שלך ליצירה, בנייה ובינה מלאכותית</h1>
+<p className="text-xl md:text-2xl text-blue-600 max-w-2xl mx-auto mb-8 rtl:text-right leading-relaxed">בנה אתרים, משחקים, אפליקציות ועלונים בלחיצת כפתור \u2014 בלי ידע בקוד ובלי להסתבך.</p></div></main><div className="max-w-7xl mx-auto px-4 grid gap-6"><aside className="lg:col-span-1 bg-white/80 backdrop-blur-md border border-blue-200 rounded-3xl p-6 shadow-lg rtl:pl-8"><h3 className="text-lg font-medium text-blue-900 mb-4">למה ליצור דווקא כאן?</h3><div className="space-y-3"><div className="flex items-start gap-3"><span className="text-blue-500 text-lg">\u26a0</span><div><p className="text-sm text-blue-700">פרסום בלחיצה אחת \u2014 בלי הגדרות מסובכות</p></div></div><div className="flex items-start gap-3"><span className="text-blue-500 text-lg">\u2728</span><div><p className="text-sm text-blue-700">הכל כלול \u2014 אתרים, משחקים, עלונים ו-AI</p></div></div><div className="flex items-start gap-3"><span className="text-blue-500 text-lg">\uD83C\uDDEE\uD83C\uDDF1</span><div><p className="text-sm text-blue-700">עברית מלאה ומותאמת אישית</p></div></div></div><div className="mt-6 pt-4 border-t border-blue-200/50 flex items-center justify-between"><span className="text-sm text-blue-500">\u2715 המערכת פעילה ומוכנה ליצירה</span></div></aside><div className="lg:col-span-2 rtl:text-right"><div className="group relative rounded-3xl p-8 cursor-pointer hover:scale-[1.02] transition-all duration-300 border-2 border-blue-500/20"><div className="absolute top-0 right-0 w-10 h-10 bg-gradient-to-bl from-blue-600 to-indigo-700 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div><div className="relative z-10"><div className="flex items-center gap-3 mb-6"><Zap className="size-7 text-white opacity-90" /><h2 className="text-2xl font-display font-bold text-white">צ'אט AI וסטודיו היצירה</h2></div><p className="text-white/90 text-lg leading-relaxed mb-8">שיחה חכמה, בניית אתרים, משחקים, אפליקציות, עיצוב עלונים ויצירת תמונות במקום אחד</p><button className="bg-white text-blue-900 font-medium px-6 py-3 rounded-full shadow-xl shadow-blue-500/25 transition-all hover:bg-blue-100">כניסה לצ'אט ולסטודיו היצירה \u2192</button></div></div><div className="grid grid-cols-1 gap-4 mt-8"><div className="bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200 rounded-2xl p-6 transition-colors hover:border-emerald-300"><div className="flex items-center gap-3 mb-3"><span className="text-emerald-500 text-xl">\uD83D\uDEE0</span><h4 className="font-medium text-emerald-700">מגן המשפחה</h4></div><p className="text-emerald-600 text-sm leading-relaxed">הגנה, סינון ובקרה דיגיטלית חכמה למשפחה</p><span className="inline-block bg-emerald-100 text-emerald-700 text-xs font-medium rounded-full px-2 py-0.5 ml-auto">בקרוב</span></div><div className="bg-gradient-to-br from-purple-50 to-amber-50 border border-purple-200 rounded-2xl p-6 transition-colors hover:border-purple-300"><div className="flex items-center gap-3 mb-3"><span className="text-purple-500 text-xl">\uD83D\uDD27</span><h4 className="font-medium text-purple-700">כלים חכמים נוספים</h4></div><p className="text-purple-600 text-sm leading-relaxed">פרויקטים ופתרונות נוספים בפיתוח</p><span className="inline-block bg-purple-100 text-purple-700 text-xs font-medium rounded-full px-2 py-0.5 ml-auto">בקרוב</span></div></div></div></div></div>
   );
 }
