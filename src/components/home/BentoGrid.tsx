@@ -43,7 +43,7 @@ export function BentoGrid() {
                 <MessageSquare className="size-5 text-white opacity-90 mb-4 block" />
                 <h2 className="text-2xl font-display font-bold text-[#0f172a] mb-3">צ'אט AI וסטודיו היצירה</h2>
                 <p className="text-[#334155] text-lg leading-relaxed mb-6">שיחה חכמה, בניית אתרים, משחקים, אפליקציות ועיצוב עלונים במקום אחד</p>
-                <Button type="button" className="bg-[#1d4ed8] text-white hover:bg-blue-50 font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2" onClick={() => window.location.href = "/chat"}>
+                <Button type="button" className="bg-[#1d4ed8] text-white hover:bg-[#1d4ed8] active:bg-[#1d4ed8] font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2" onClick={() => window.location.href = "/chat"}>
                   כניסה לצ'אט ולסטודיו <ArrowLeft className="size-4" />
                 </Button>
               </div>

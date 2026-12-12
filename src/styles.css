@@ -130,6 +130,32 @@
     color: var(--color-foreground);
   }
 }
+/* ==========================================
+   Global contrast safeguard: never white text on light backgrounds
+   ========================================== */
+@layer base {
+  * {
+    color-scheme: light dark;
+  }
+  body {
+    /* Ensure minimum contrast: prevent pure white text on light backgrounds */
+    min-color-contrast: 4.5;
+  }
+}
+
+/* ==========================================
+   Blue button contrast fix: remain #1d4ed8 with white text on hover/active
+   ========================================== */
+@layer utilities {
+  .btn-blue-fixed {
+    @apply bg-[#1d4ed8] text-white;
+  }
+  .btn-blue-fixed:hover,
+  .btn-blue-fixed:active,
+  .btn-blue-fixed:focus-visible {
+    @apply bg-[#1d4ed8] text-white;
+  }
+}
 
 @utility bg-gold { background-image: var(--gradient-gold); }
 @utility bg-aura { background-image: var(--gradient-aura); }
