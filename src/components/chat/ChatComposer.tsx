@@ -112,8 +112,8 @@ export function ChatComposer({
       )}
 
       <div
-        className={`rounded-[28px] border bg-card/95 p-2.5 text-start shadow-gold backdrop-blur transition-colors focus-within:border-primary/50 ${
-          mode === "builder" ? "border-primary/40" : "border-input"
+        className={`rounded-[28px] border bg-white p-2.5 text-start  backdrop-blur transition-colors focus-within:border-primary/50 ${
+          mode === "builder" ? "border-primary/40" : "border-[#0f172a]"
         }`}
       >
         {attachment && (
@@ -155,7 +155,7 @@ export function ChatComposer({
           }
           aria-label="הודעה ל-SUPER AI"
           rows={2}
-          className="max-h-48 min-h-20 w-full resize-none bg-transparent px-3 py-2 text-base leading-relaxed outline-hidden placeholder:text-muted-foreground sm:text-lg"
+          className="max-h-48 min-h-20 w-full resize-none bg-white px-3 py-2 text-[#0f172a] text-base leading-relaxed outline-hidden placeholder:text-[#64748b] sm:text-lg"
         />
         <div className="flex items-center justify-between gap-2 px-1 pb-0.5">
           <div className="flex items-center gap-1">

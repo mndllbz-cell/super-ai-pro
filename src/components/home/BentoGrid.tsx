@@ -7,7 +7,7 @@ import { Sparkles, MessageSquare, Shield, Layers, User, ArrowLeft, Calendar } fr
 export function BentoGrid() {
   const { t } = useLanguage();
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-sky-50 to-indigo-100 overflow-x-hidden">
+    <div className="min-h-screen bg-white overflow-x-hidden">
       <header className="bg-white/95 backdrop-blur border-b border-blue-200/80 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
@@ -28,8 +28,8 @@ export function BentoGrid() {
       </header>
       <main className="pt-7 pb-6 max-w-4xl mx-auto px-4 text-center">
         <span className="inline-block bg-blue-100 text-blue-600 text-xs font-medium uppercase tracking-wider px-3 py-1 rounded mb-4">פלטפורמת ה-AI והיצירה של 2027</span>
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-slate-900 leading-tight mb-3">יוצרים, בונים ומתקדמים עם בינה מלאכותית</h1>
-        <p className="text-slate-600 text-lg leading-relaxed">אתרים, משחקים, אפליקציות ועלונים - מרעיון למוצר חי תוך שניות, בלי ידע בקוד.</p>
+        <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-[#0f172a] leading-tight mb-3">יוצרים, בונים ומתקדמים עם בינה מלאכותית</h1>
+        <p className="text-[#334155] text-lg leading-relaxed">אתרים, משחקים, אפליקציות ועלונים - מרעיון למוצר חי תוך שניות, בלי ידע בקוד.</p>
       </main>
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -41,9 +41,9 @@ export function BentoGrid() {
               </div>
               <div className="relative z-10">
                 <MessageSquare className="size-5 text-white opacity-90 mb-4 block" />
-                <h2 className="text-2xl font-display font-bold text-white mb-3">צ'אט AI וסטודיו היצירה</h2>
-                <p className="text-white/90 text-lg leading-relaxed mb-6">שיחה חכמה, בניית אתרים, משחקים, אפליקציות ועיצוב עלונים במקום אחד</p>
-                <Button type="button" className="bg-white text-blue-700 hover:bg-blue-50 font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2" onClick={() => window.location.href = "/chat"}>
+                <h2 className="text-2xl font-display font-bold text-[#0f172a] mb-3">צ'אט AI וסטודיו היצירה</h2>
+                <p className="text-[#334155] text-lg leading-relaxed mb-6">שיחה חכמה, בניית אתרים, משחקים, אפליקציות ועיצוב עלונים במקום אחד</p>
+                <Button type="button" className="bg-[#1d4ed8] text-white hover:bg-blue-50 font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2" onClick={() => window.location.href = "/chat"}>
                   כניסה לצ'אט ולסטודיו <ArrowLeft className="size-4" />
                 </Button>
               </div>
@@ -56,8 +56,8 @@ export function BentoGrid() {
                   </div>
                   <span className="text-xs bg-cyan-100 text-cyan-700 px-1.5 py-0.5 rounded capitalize">בקרוב</span>
                 </div>
-                <h3 className="text-slate-900 font-bold text-xl mb-2">מגן המשפחה</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">הגנה, סינון ובקרה דיגיטלית חכמה למשפחה</p>
+                <h3 className="text-[#0f172a] font-bold text-xl mb-2">מגן המשפחה</h3>
+                <p className="text-[#0f172a] text-sm leading-relaxed">הגנה, סינון ובקרה דיגיטלית חכמה למשפחה</p>
               </div>
               <div className="bg-white rounded-3xl p-6 shadow-md border border-blue-100 flex flex-col justify-between">
                 <div className="flex items-center gap-2 mb-3">
@@ -66,8 +66,8 @@ export function BentoGrid() {
                   </div>
                   <span className="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded capitalize">בקרוב</span>
                 </div>
-                <h3 className="text-slate-900 font-bold text-xl mb-2">כלים חכמים נוספים</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">פתרונות וכלים מתקדמים נוספים בפיתוח</p>
+                <h3 className="text-[#0f172a] font-bold text-xl mb-2">כלים חכמים נוספים</h3>
+                <p className="text-[#0f172a] text-sm leading-relaxed">פתרונות וכלים מתקדמים נוספים בפיתוח</p>
               </div>
             </div>
           </div>
@@ -75,15 +75,15 @@ export function BentoGrid() {
             <div className="bg-white/95 rounded-3xl p-6 shadow-md border border-blue-100 flex flex-col justify-between">
               <h3 className="text-slate-700 font-medium mb-4">למה ליצור דווקא כאן?</h3>
               <div className="space-y-2">
-                <span className="flex items-start gap-2 text-slate-600">
+                <span className="flex items-start gap-2 text-[#0f172a]">
                   <Calendar className="size-4.5 shrink-0 mt-0.5" />
                   <span>פרסום בלחיצה אחת - בלי הגדרות מסובכות</span>
                 </span>
-                <span className="flex items-start gap-2 text-slate-600">
+                <span className="flex items-start gap-2 text-[#0f172a]">
                   <Sparkles className="size-4.5 shrink-0 mt-0.5" />
                   <span>הכל כלול - אתרים, משחקים, עלונים ו-AI</span>
                 </span>
-                <span className="flex items-start gap-2 text-slate-600">
+                <span className="flex items-start gap-2 text-[#0f172a]">
                   <User className="size-4.5 shrink-0 mt-0.5" />
                   <span>עברית מלאה ומותאמת אישית</span>
                 </span>
