@@ -3,12 +3,7 @@ export type OpenRouterMessage = {
   content: string | Array<Record<string, unknown>>;
 };
 
-export const OPENROUTER_TEXT_MODELS = [
-  "google/gemma-4-31b-it:free",
-  "google/gemma-3-27b-it:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "nvidia/nemotron-3-ultra-550b-a55b-a55b:free",
-];
+export const OPENROUTER_TEXT_MODELS = ["openrouter/free"];
 export const OPENROUTER_MULTIMODAL_MODEL = "meta/muse-ember-1.1:free";
 
 export class ProviderError extends Error {
