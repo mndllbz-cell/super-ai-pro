@@ -31,12 +31,16 @@ export const Route = createFileRoute("/guest")({
 
 const ERRORS: Record<string, string> = {
   missing_ai_key: "מנוע ה-AI עדיין לא מחובר.",
+  missing_openrouter_key: "מפתח OpenRouter חסר. אנא הגדר אותו בהגדרות הסודות.",
+  missing_gemini_key: "מפתח Gemini חסר. אנא הגדר אותו בהגדרות הסודות.",
   invalid_openrouter_key: "מפתח OpenRouter אינו תקף. יש לעדכן אותו בהגדרות הסודות.",
   openrouter_credits: "חיבור OpenRouter דורש טעינת קרדיטים או מודל חינמי זמין.",
   model_unavailable: "המודל החינמי אינו זמין כרגע. נסו שוב מאוחר יותר.",
   guest_limit: "הגעתם למכסת ההתנסות. הירשמו בחינם כדי להמשיך.",
   credits: "נגמרו הקרדיטים של מנוע ה-AI.",
   rate_limit: "יותר מדי בקשות כרגע. נסו שוב מאוחר יותר.",
+  bad_request: "בקשה לא תקינה.",
+  internal_error: "משהו השתבש. נסו שוב.",
 };
 type Msg = { role: "user" | "assistant"; content: string };
 

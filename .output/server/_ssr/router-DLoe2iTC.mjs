@@ -16,7 +16,7 @@ import { n as array, o as object, r as boolean, s as string, t as _enum } from "
 import { i as extractHtml, n as chatAttachmentSchema, t as MAX_TEXT_FILE_CHARS } from "./studio-Br1nkbQ0.mjs";
 import { n as guestCanSend, t as GUEST_MAX_CHARS } from "./guest-BHSTXfe2.mjs";
 import processModule from "node:process";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-CPCHeQwd.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-DLoe2iTC.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var Toaster$1 = ({ ...props }) => {
@@ -31,7 +31,7 @@ var Toaster$1 = ({ ...props }) => {
 		...props
 	});
 };
-var styles_default = "/assets/styles-Cj4VRWQt.css";
+var styles_default = "/assets/styles-BPivLODi.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -244,7 +244,7 @@ function RootComponent() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(LanguageProvider, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$1, { position: "top-center" })] }) })
 	});
 }
-var $$splitComponentImporter$9 = () => import("./routes-CANmUsnE.mjs");
+var $$splitComponentImporter$9 = () => import("./routes-v-HwDacX.mjs");
 var Route$12 = createFileRoute("/")({
 	head: () => ({ meta: [
 		{ title: "SUPER AI — בינה מלאכותית בעברית" },
@@ -312,7 +312,7 @@ var Route$10 = createFileRoute("/auth")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$7, "component")
 });
-var $$splitComponentImporter$6 = () => import("./guest-DdYh80uJ.mjs");
+var $$splitComponentImporter$6 = () => import("./guest-4P3JFngP.mjs");
 var Route$9 = createFileRoute("/guest")({
 	head: () => ({ meta: [
 		{ title: "התנסות ללא הרשמה — SUPER AI" },
@@ -339,7 +339,7 @@ var Route$9 = createFileRoute("/guest")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$6, "component")
 });
-var $$splitComponentImporter$5 = () => import("./home-CxLUoUNU.mjs");
+var $$splitComponentImporter$5 = () => import("./home-DetUBgvn.mjs");
 var Route$8 = createFileRoute("/home")({
 	validateSearch: (s) => ({}),
 	head: () => ({ meta: [

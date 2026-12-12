@@ -1,7 +1,7 @@
 import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-collection+[...].mjs";
 import { i as useLanguage } from "./i18n-DxxBMpyU.mjs";
-import { t as BentoGrid } from "./BentoGrid-BDE4i6kK.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/home-CxLUoUNU.js
+import { t as BentoGrid } from "./BentoGrid-vwaOsC1p.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/home-DetUBgvn.js
 var import_jsx_runtime = require_jsx_runtime();
 function HomePage() {
 	const { t } = useLanguage();

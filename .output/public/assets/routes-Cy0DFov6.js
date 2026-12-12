@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CXCudH8Z.js";import{t}from"./BentoGrid-BMErc5Du.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as component};

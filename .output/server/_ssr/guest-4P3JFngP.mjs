@@ -11,17 +11,21 @@ import { i as extractHtml, o as messageWithAttachment, r as detectChatCreationIn
 import { i as generateClientImage } from "./image-generation-D9XyaIAi.mjs";
 import { n as ChatMessage, r as ChatWelcome, t as ChatComposer } from "./ChatWelcome-DowdsH30.mjs";
 import { n as guestCanSend, t as GUEST_MAX_CHARS } from "./guest-BHSTXfe2.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guest-DdYh80uJ.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guest-4P3JFngP.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var ERRORS = {
 	missing_ai_key: "מנוע ה-AI עדיין לא מחובר.",
+	missing_openrouter_key: "מפתח OpenRouter חסר. אנא הגדר אותו בהגדרות הסודות.",
+	missing_gemini_key: "מפתח Gemini חסר. אנא הגדר אותו בהגדרות הסודות.",
 	invalid_openrouter_key: "מפתח OpenRouter אינו תקף. יש לעדכן אותו בהגדרות הסודות.",
 	openrouter_credits: "חיבור OpenRouter דורש טעינת קרדיטים או מודל חינמי זמין.",
 	model_unavailable: "המודל החינמי אינו זמין כרגע. נסו שוב מאוחר יותר.",
 	guest_limit: "הגעתם למכסת ההתנסות. הירשמו בחינם כדי להמשיך.",
 	credits: "נגמרו הקרדיטים של מנוע ה-AI.",
-	rate_limit: "יותר מדי בקשות כרגע. נסו שוב מאוחר יותר."
+	rate_limit: "יותר מדי בקשות כרגע. נסו שוב מאוחר יותר.",
+	bad_request: "בקשה לא תקינה.",
+	internal_error: "משהו השתבש. נסו שוב."
 };
 function GuestPage() {
 	const [msgs, setMsgs] = (0, import_react.useState)([]);

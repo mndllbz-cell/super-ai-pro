@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-GfSH2hE8.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-kZfSeIWa.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/workspaces/super-ai-pro/src/routes/__root.tsx",
@@ -15,11 +15,11 @@ var tsrStartManifest = () => ({ routes: {
 			"/api/studio"
 		],
 		preloads: [
-			"/assets/index-D2DVJT1j.js",
+			"/assets/index-fUvBfaSs.js",
 			"/assets/jsx-runtime-CXCudH8Z.js",
 			"/assets/theme-Bv_rKylR.js",
 			"/assets/matchContext-DfisxKJd.js",
-			"/assets/chat-CTBDb8i6.js",
+			"/assets/chat-BOjhjLRS.js",
 			"/assets/useSelector-DoFJYpky.js",
 			"/assets/client-DL1ghrti.js",
 			"/assets/chat-queries-CcGODAWJ.js"
@@ -27,13 +27,13 @@ var tsrStartManifest = () => ({ routes: {
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-D2DVJT1j.js"
+			src: "/assets/index-fUvBfaSs.js"
 		} }]
 	},
 	"/": {
 		filePath: "/workspaces/super-ai-pro/src/routes/index.tsx",
 		children: void 0,
-		preloads: ["/assets/routes-DymYbLv8.js", "/assets/BentoGrid-DvPfbDeK.js"]
+		preloads: ["/assets/routes-Cy0DFov6.js", "/assets/BentoGrid-BMErc5Du.js"]
 	},
 	"/_authenticated": {
 		filePath: "/workspaces/super-ai-pro/src/routes/_authenticated/route.tsx",
@@ -43,16 +43,16 @@ var tsrStartManifest = () => ({ routes: {
 			"/_authenticated/create",
 			"/_authenticated/upgrade"
 		],
-		preloads: ["/assets/route-H-PDexpD.js"]
+		preloads: ["/assets/route-iolzd97Q.js"]
 	},
 	"/auth": {
 		filePath: "/workspaces/super-ai-pro/src/routes/auth.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/auth-BTK_iwrD.js",
+			"/assets/auth-B5QSFzNS.js",
 			"/assets/button-BnIf2Qi9.js",
-			"/assets/label-C0sMyF2x.js",
-			"/assets/TopControls-ByRT4ebm.js",
+			"/assets/label-DABC_ox7.js",
+			"/assets/TopControls-73_BqmqD.js",
 			"/assets/arrow-left-CJtbkZK3.js",
 			"/assets/wand-sparkles-D0za0j43.js"
 		]
@@ -61,38 +61,38 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/workspaces/super-ai-pro/src/routes/guest.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/guest-CC7M2R84.js",
+			"/assets/guest-RgkyT06e.js",
 			"/assets/button-BnIf2Qi9.js",
-			"/assets/TopControls-ByRT4ebm.js",
-			"/assets/image-generation-DoEdKmJf.js",
-			"/assets/ChatWelcome-DopXz-tB.js",
+			"/assets/TopControls-73_BqmqD.js",
+			"/assets/image-generation-NWYO01BZ.js",
+			"/assets/ChatWelcome-CumKejZv.js",
 			"/assets/wand-sparkles-D0za0j43.js"
 		]
 	},
 	"/home": {
 		filePath: "/workspaces/super-ai-pro/src/routes/home.tsx",
 		children: void 0,
-		preloads: ["/assets/home-CrSciusF.js", "/assets/BentoGrid-DvPfbDeK.js"]
+		preloads: ["/assets/home-CTo6nklA.js", "/assets/BentoGrid-BMErc5Du.js"]
 	},
 	"/reset-password": {
 		filePath: "/workspaces/super-ai-pro/src/routes/reset-password.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/reset-password-xXWQ1Olv.js",
+			"/assets/reset-password-gEBN_p2B.js",
 			"/assets/button-BnIf2Qi9.js",
-			"/assets/label-C0sMyF2x.js",
-			"/assets/TopControls-ByRT4ebm.js"
+			"/assets/label-DABC_ox7.js",
+			"/assets/TopControls-73_BqmqD.js"
 		]
 	},
 	"/_authenticated/account": {
 		filePath: "/workspaces/super-ai-pro/src/routes/_authenticated/account.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/account-BIWnGP3l.js",
-			"/assets/AppShell-C6-rO9JO.js",
+			"/assets/account-Cyg7sDjL.js",
+			"/assets/AppShell-BITg8nA3.js",
 			"/assets/button-BnIf2Qi9.js",
-			"/assets/label-C0sMyF2x.js",
-			"/assets/TopControls-ByRT4ebm.js",
+			"/assets/label-DABC_ox7.js",
+			"/assets/TopControls-73_BqmqD.js",
 			"/assets/crown-DsGcirty.js",
 			"/assets/plans-ByYo0RWz.js"
 		]
@@ -101,21 +101,21 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/workspaces/super-ai-pro/src/routes/_authenticated/chat.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/chat-Biyl9JqX.js",
-			"/assets/AppShell-C6-rO9JO.js",
-			"/assets/image-generation-DoEdKmJf.js",
-			"/assets/ChatWelcome-DopXz-tB.js"
+			"/assets/chat-C2WJVhhr.js",
+			"/assets/AppShell-BITg8nA3.js",
+			"/assets/image-generation-NWYO01BZ.js",
+			"/assets/ChatWelcome-CumKejZv.js"
 		]
 	},
 	"/_authenticated/create": {
 		filePath: "/workspaces/super-ai-pro/src/routes/_authenticated/create.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/create-CMGBsJ7X.js",
-			"/assets/AppShell-C6-rO9JO.js",
+			"/assets/create-Bz-9XtYI.js",
+			"/assets/AppShell-BITg8nA3.js",
 			"/assets/button-BnIf2Qi9.js",
-			"/assets/TopControls-ByRT4ebm.js",
-			"/assets/image-generation-DoEdKmJf.js",
+			"/assets/TopControls-73_BqmqD.js",
+			"/assets/image-generation-NWYO01BZ.js",
 			"/assets/sparkles-4_WYorq2.js",
 			"/assets/wand-sparkles-D0za0j43.js",
 			"/assets/plans-ByYo0RWz.js"
@@ -125,11 +125,11 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/workspaces/super-ai-pro/src/routes/_authenticated/upgrade.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/upgrade-DZqBjcBc.js",
-			"/assets/AppShell-C6-rO9JO.js",
+			"/assets/upgrade-CA3KsMgG.js",
+			"/assets/AppShell-BITg8nA3.js",
 			"/assets/button-BnIf2Qi9.js",
-			"/assets/label-C0sMyF2x.js",
-			"/assets/TopControls-ByRT4ebm.js",
+			"/assets/label-DABC_ox7.js",
+			"/assets/TopControls-73_BqmqD.js",
 			"/assets/crown-DsGcirty.js",
 			"/assets/sparkles-4_WYorq2.js",
 			"/assets/plans-ByYo0RWz.js"

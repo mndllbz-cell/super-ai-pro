@@ -1,6 +1,6 @@
 import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-collection+[...].mjs";
-import { t as BentoGrid } from "./BentoGrid-BDE4i6kK.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CANmUsnE.js
+import { t as BentoGrid } from "./BentoGrid-vwaOsC1p.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-v-HwDacX.js
 var import_jsx_runtime = require_jsx_runtime();
 var SplitComponent = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BentoGrid, {});
 //#endregion

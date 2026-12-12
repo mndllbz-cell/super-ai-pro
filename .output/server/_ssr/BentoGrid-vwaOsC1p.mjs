@@ -93,7 +93,7 @@ function BentoGrid() {
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 										type: "button",
-										className: "bg-[#1d4ed8] text-white hover:bg-blue-50 font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2",
+										className: "bg-[#1d4ed8] text-white hover:bg-[#1d4ed8] active:bg-[#1d4ed8] font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2",
 										onClick: () => window.location.href = "/chat",
 										children: ["כניסה לצ'אט ולסטודיו ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "size-4" })]
 									})
