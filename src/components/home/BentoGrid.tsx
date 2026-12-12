@@ -1,21 +1,100 @@
 import React from "react";
 import { useLanguage } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CalendarCheck2, Folder, ImageIcon, Zap } from "lucide-react";
+import { Sparkles, MessageSquare, Shield, Layers, User, ArrowLeft, Calendar } from "lucide-react";
 
 export function BentoGrid() {
   const { t } = useLanguage();
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-100 via-indigo-100 to-blue-200 overflow-x-hidden">
-      <header className="bg-white/70 backdrop-blur-md border-b border-blue-200/80 px-4 py-6 rtl:pr-6 rtl:pl-0">
-        <div className="flex items-center justify-between max-w-7xl mx-auto">
-          <div className="rtl:text-right"><h1 className="text-xl font-display font-bold text-blue-900 tracking-tight">SUPER AI</h1></div>
-          <div className="flex items-center gap-2 bg-blue-100 rounded-full px-3 py-1.5 text-sm"><span className="text-blue-600 font-medium">20 הודעות נותרו היום</span><span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span></div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-sky-50 to-indigo-100 overflow-x-hidden">
+      <header className="bg-white/95 backdrop-blur border-b border-blue-200/80 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+          <div className="flex items-center gap-3">
+            <div className="relative">
+              <Sparkles className="size-5 text-blue-600" />
+              <Sparkles className="absolute -top-0.5 -left-0.5 size-3.5 text-blue-400" />
+            </div>
+            <span className="text-xl font-display font-bold text-blue-900 tracking-tight">SUPER AI</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-blue-600 font-medium">20 הודעות נותרו היום</span>
+            <Button variant="ghost" size="icon" aria-label="התחברות" className="rounded-full bg-blue-50 hover:bg-blue-100 p-1.5">
+              <User className="size-4.5 text-blue-500" />
+            </Button>
+            <Button variant="outline" size="sm" className="px-4 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded">הרשמה בחינם</Button>
+          </div>
         </div>
       </header>
-      <main className="max-w-7xl mx-auto px-4 py-8 rtl:pl-0"><div className="text-center rtl:text-right"><span className="inline-block bg-gradient-to-r from-blue-500 to-yellow-400 text-xs font-medium text-white px-3 py-1 rounded-full mb-6">\u2754 הדור הבא של היצירה בעברית</span>
-<h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-blue-900 leading-tight mb-4 rtl:text-right">הבית החכם שלך ליצירה, בנייה ובינה מלאכותית</h1>
-<p className="text-xl md:text-2xl text-blue-600 max-w-2xl mx-auto mb-8 rtl:text-right leading-relaxed">בנה אתרים, משחקים, אפליקציות ועלונים בלחיצת כפתור \u2014 בלי ידע בקוד ובלי להסתבך.</p></div></main><div className="max-w-7xl mx-auto px-4 grid gap-6"><aside className="lg:col-span-1 bg-white/80 backdrop-blur-md border border-blue-200 rounded-3xl p-6 shadow-lg rtl:pl-8"><h3 className="text-lg font-medium text-blue-900 mb-4">למה ליצור דווקא כאן?</h3><div className="space-y-3"><div className="flex items-start gap-3"><span className="text-blue-500 text-lg">\u26a0</span><div><p className="text-sm text-blue-700">פרסום בלחיצה אחת \u2014 בלי הגדרות מסובכות</p></div></div><div className="flex items-start gap-3"><span className="text-blue-500 text-lg">\u2728</span><div><p className="text-sm text-blue-700">הכל כלול \u2014 אתרים, משחקים, עלונים ו-AI</p></div></div><div className="flex items-start gap-3"><span className="text-blue-500 text-lg">\uD83C\uDDEE\uD83C\uDDF1</span><div><p className="text-sm text-blue-700">עברית מלאה ומותאמת אישית</p></div></div></div><div className="mt-6 pt-4 border-t border-blue-200/50 flex items-center justify-between"><span className="text-sm text-blue-500">\u2715 המערכת פעילה ומוכנה ליצירה</span></div></aside><div className="lg:col-span-2 rtl:text-right"><div className="group relative rounded-3xl p-8 cursor-pointer hover:scale-[1.02] transition-all duration-300 border-2 border-blue-500/20"><div className="absolute top-0 right-0 w-10 h-10 bg-gradient-to-bl from-blue-600 to-indigo-700 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div><div className="relative z-10"><div className="flex items-center gap-3 mb-6"><Zap className="size-7 text-white opacity-90" /><h2 className="text-2xl font-display font-bold text-white">צ'אט AI וסטודיו היצירה</h2></div><p className="text-white/90 text-lg leading-relaxed mb-8">שיחה חכמה, בניית אתרים, משחקים, אפליקציות, עיצוב עלונים ויצירת תמונות במקום אחד</p><button className="bg-white text-blue-900 font-medium px-6 py-3 rounded-full shadow-xl shadow-blue-500/25 transition-all hover:bg-blue-100">כניסה לצ'אט ולסטודיו היצירה \u2192</button></div></div><div className="grid grid-cols-1 gap-4 mt-8"><div className="bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200 rounded-2xl p-6 transition-colors hover:border-emerald-300"><div className="flex items-center gap-3 mb-3"><span className="text-emerald-500 text-xl">\uD83D\uDEE0</span><h4 className="font-medium text-emerald-700">מגן המשפחה</h4></div><p className="text-emerald-600 text-sm leading-relaxed">הגנה, סינון ובקרה דיגיטלית חכמה למשפחה</p><span className="inline-block bg-emerald-100 text-emerald-700 text-xs font-medium rounded-full px-2 py-0.5 ml-auto">בקרוב</span></div><div className="bg-gradient-to-br from-purple-50 to-amber-50 border border-purple-200 rounded-2xl p-6 transition-colors hover:border-purple-300"><div className="flex items-center gap-3 mb-3"><span className="text-purple-500 text-xl">\uD83D\uDD27</span><h4 className="font-medium text-purple-700">כלים חכמים נוספים</h4></div><p className="text-purple-600 text-sm leading-relaxed">פרויקטים ופתרונות נוספים בפיתוח</p><span className="inline-block bg-purple-100 text-purple-700 text-xs font-medium rounded-full px-2 py-0.5 ml-auto">בקרוב</span></div></div></div></div></div>
+      <main className="pt-7 pb-6 max-w-4xl mx-auto px-4 text-center">
+        <span className="inline-block bg-blue-100 text-blue-600 text-xs font-medium uppercase tracking-wider px-3 py-1 rounded mb-4">פלטפורמת ה-AI והיצירה של 2027</span>
+        <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-slate-900 leading-tight mb-3">יוצרים, בונים ומתקדמים עם בינה מלאכותית</h1>
+        <p className="text-slate-600 text-lg leading-relaxed">אתרים, משחקים, אפליקציות ועלונים - מרעיון למוצר חי תוך שניות, בלי ידע בקוד.</p>
+      </main>
+      <div className="max-w-6xl mx-auto px-4 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8 space-y-6">
+            <div className="relative group border border-blue-400/30 rounded-3xl p-7 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+              <div className="absolute -top-2 -right-2 flex items-center gap-2 bg-white/80 rounded-full px-2.5 py-1.5">
+                <Sparkles className="size-3.5 text-blue-400" />
+                <span className="text-xs font-medium text-blue-500">פעיל עכשיו</span>
+              </div>
+              <div className="relative z-10">
+                <MessageSquare className="size-5 text-white opacity-90 mb-4 block" />
+                <h2 className="text-2xl font-display font-bold text-white mb-3">צ'אט AI וסטודיו היצירה</h2>
+                <p className="text-white/90 text-lg leading-relaxed mb-6">שיחה חכמה, בניית אתרים, משחקים, אפליקציות ועיצוב עלונים במקום אחד</p>
+                <Button type="button" className="bg-white text-blue-700 hover:bg-blue-50 font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2" onClick={() => window.location.href = "/chat"}>
+                  כניסה לצ'אט ולסטודיו <ArrowLeft className="size-4" />
+                </Button>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
+              <div className="bg-white rounded-3xl p-6 shadow-md border border-blue-100 flex flex-col justify-between">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="bg-cyan-50 text-cyan-600 rounded-2xl p-2">
+                    <Shield className="size-4.5 text-cyan-600" />
+                  </div>
+                  <span className="text-xs bg-cyan-100 text-cyan-700 px-1.5 py-0.5 rounded capitalize">בקרוב</span>
+                </div>
+                <h3 className="text-slate-900 font-bold text-xl mb-2">מגן המשפחה</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">הגנה, סינון ובקרה דיגיטלית חכמה למשפחה</p>
+              </div>
+              <div className="bg-white rounded-3xl p-6 shadow-md border border-blue-100 flex flex-col justify-between">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="bg-blue-50 text-blue-600 rounded-2xl p-2">
+                    <Layers className="size-4.5 text-blue-600" />
+                  </div>
+                  <span className="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded capitalize">בקרוב</span>
+                </div>
+                <h3 className="text-slate-900 font-bold text-xl mb-2">כלים חכמים נוספים</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">פתרונות וכלים מתקדמים נוספים בפיתוח</p>
+              </div>
+            </div>
+          </div>
+          <div className="lg:col-span-4 space-y-4">
+            <div className="bg-white/95 rounded-3xl p-6 shadow-md border border-blue-100 flex flex-col justify-between">
+              <h3 className="text-slate-700 font-medium mb-4">למה ליצור דווקא כאן?</h3>
+              <div className="space-y-2">
+                <span className="flex items-start gap-2 text-slate-600">
+                  <Calendar className="size-4.5 shrink-0 mt-0.5" />
+                  <span>פרסום בלחיצה אחת - בלי הגדרות מסובכות</span>
+                </span>
+                <span className="flex items-start gap-2 text-slate-600">
+                  <Sparkles className="size-4.5 shrink-0 mt-0.5" />
+                  <span>הכל כלול - אתרים, משחקים, עלונים ו-AI</span>
+                </span>
+                <span className="flex items-start gap-2 text-slate-600">
+                  <User className="size-4.5 shrink-0 mt-0.5" />
+                  <span>עברית מלאה ומותאמת אישית</span>
+                </span>
+              </div>
+              <div className="mt-3 p-2 bg-green-50 rounded border border-green-200 text-center">
+                <span className="text-green-600 font-medium">המערכת פעילה ומוכנה ליצירה</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
