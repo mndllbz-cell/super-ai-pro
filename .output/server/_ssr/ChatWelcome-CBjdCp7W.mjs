@@ -8,7 +8,7 @@ import { n as toast } from "../_libs/sonner.mjs";
 import { c as sandboxPreview, i as extractHtml, r as detectChatCreationIntent, s as readChatAttachment } from "./studio-Br1nkbQ0.mjs";
 import { n as LiveCodePreview, r as LiveProjectPlanner, t as CodeBlock } from "./image-generation-D9XyaIAi.mjs";
 import { t as Markdown } from "../_libs/react-markdown+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/ChatWelcome-D5_9YWRu.js
+//#region node_modules/.nitro/vite/services/ssr/assets/ChatWelcome-CBjdCp7W.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 /** Browser speech-to-text dictation (Hebrew). Groundwork for full voice conversation. */
@@ -83,14 +83,26 @@ function ChatComposer({ value, onChange, onSend, onStop, busy, disabled = false,
 					disabled: busy || disabled,
 					onClick: () => onModeChange("fast"),
 					"aria-pressed": mode === "fast",
-					className: `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${mode === "fast" ? "bg-secondary text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"}`,
+					className: `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${mode === "fast" ? {
+						backgroundColor: "#1d4ed8",
+						color: "#ffffff"
+					} : {
+						backgroundColor: "#e2e8f0",
+						color: "#0f172a"
+					}}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "size-3.5 text-primary" }), "תשובה מהירה"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					disabled: busy || disabled,
 					onClick: () => onModeChange("builder"),
 					"aria-pressed": mode === "builder",
-					className: `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${mode === "builder" ? "bg-gold text-primary-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"}`,
+					className: `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${mode === "builder" ? {
+						backgroundColor: "#1d4ed8",
+						color: "#ffffff"
+					} : {
+						backgroundColor: "#e2e8f0",
+						color: "#0f172a"
+					}}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hammer, { className: "size-3.5" }), "מצב בונה-על (Super Builder)"]
 				})]
 			}), mode === "builder" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -132,7 +144,11 @@ function ChatComposer({ value, onChange, onSend, onStop, busy, disabled = false,
 					placeholder: disabled ? "הירשמו כדי להמשיך" : mode === "builder" ? "תארו את האתר, האפליקציה או המשחק שתרצו לבנות במצב בונה-על…" : "שאלו, כתבו או צרפו כל דבר…",
 					"aria-label": "הודעה ל-SUPER AI",
 					rows: 2,
-					className: "max-h-48 min-h-20 w-full resize-none bg-white px-3 py-2 text-[#0f172a] text-base leading-relaxed outline-hidden placeholder:text-[#64748b] sm:text-lg"
+					style: {
+						backgroundColor: "#ffffff",
+						color: "#0f172a"
+					},
+					className: "max-h-48 min-h-20 w-full resize-none px-3 py-2 outline-hidden placeholder-text-[#64748b] sm:text-lg"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-2 px-1 pb-0.5",

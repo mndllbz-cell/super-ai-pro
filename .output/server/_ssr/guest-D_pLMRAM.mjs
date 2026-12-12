@@ -9,9 +9,9 @@ import { y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as toast } from "../_libs/sonner.mjs";
 import { i as extractHtml, o as messageWithAttachment, r as detectChatCreationIntent } from "./studio-Br1nkbQ0.mjs";
 import { i as generateClientImage } from "./image-generation-D9XyaIAi.mjs";
-import { n as ChatMessage, r as ChatWelcome, t as ChatComposer } from "./ChatWelcome-D5_9YWRu.mjs";
+import { n as ChatMessage, r as ChatWelcome, t as ChatComposer } from "./ChatWelcome-CBjdCp7W.mjs";
 import { n as guestCanSend, t as GUEST_MAX_CHARS } from "./guest-BHSTXfe2.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guest-RVCF0f0r.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guest-D_pLMRAM.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var ERRORS = {
@@ -317,7 +317,11 @@ function GuestPage() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-secondary/50 px-4 py-2 text-center text-xs text-muted-foreground",
+				style: {
+					backgroundColor: "#dbeafe",
+					color: "#1e3a8a"
+				},
+				className: "px-4 py-2 text-center text-xs",
 				children: [
 					"מצב התנסות: השיחה לא נשמרת ותימחק ביציאה מהדף. נותרו ",
 					Math.max(left, 0),

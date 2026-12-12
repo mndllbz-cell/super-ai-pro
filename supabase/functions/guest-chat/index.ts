@@ -40,6 +40,38 @@ function throttled(ip: string) {
   return list.length > 20;
 }
 
+// Gemini API helper function
+async function geminiStream(apiKey: string, messages: Array<{role: string, content: string}>, signal?: AbortSignal): Promise<Response> {
+  // Convert messages to Gemini format - keep only the last user message + system context
+  const geminiMessages = messages.slice(-2);
+  
+  const payload = {
+    contents: geminiMessages.map(m => ({
+      role: m.role === "user" ? "user" : "model",
+      parts: [{ text: m.content }]
+    })),
+    temperature: 0.7,
+    maxOutputTokens: 1000,
+  };
+
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${apiKey}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    signal,
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.error("Gemini API error", response.status, errorText);
+    throw new Error(`Gemini API error: ${response.status}`);
+  }
+
+  return response;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -47,11 +79,23 @@ Deno.serve(async (req: Request) => {
 
   try {
     const openRouterKey = Deno.env.get("OPENROUTER_API_KEY");
-    if (!openRouterKey) {
-      return new Response(JSON.stringify({ error: "missing_openrouter_key" }), {
+    const geminiKey = Deno.env.get("GEMINI_API_KEY");
+    
+    // Use OpenRouter if available, otherwise fall back to Gemini
+    let key = openRouterKey || geminiKey;
+    let useGemini = false;
+    
+    if (!key) {
+      const missingKey = geminiKey ? "missing_gemini_key" : "missing_openrouter_key";
+      return new Response(JSON.stringify({ error: missingKey }), {
         status: 503,
         headers: { ...corsHeaders, "content-type": "application/json" },
       });
+    }
+    
+    // If only Gemini key is available, use Gemini
+    if (!openRouterKey && geminiKey) {
+      useGemini = true;
     }
 
     const parsed = Body.safeParse(await req.json().catch(() => null));
@@ -108,20 +152,34 @@ Deno.serve(async (req: Request) => {
     if (parsed.data.enhanceOnly) {
       try {
         const target = parsed.data.targetKind ?? (parsed.data.mode === "builder" ? "builder" : "chat");
-        const aiRes = await openRouterStream(
-          openRouterKey,
-          [
-            { role: "system", content: "אתה משפר בקשות AI. קבל בקשה קצרה והחזר גרסה משודרגת, מקצועית ומפורטת יותר בעברית." },
+        if (useGemini) {
+          const aiRes = await geminiStream(geminiKey, [
             { role: "user", content: last.content.slice(0, 3000) },
-          ],
-          false,
-          req.signal as any,
-        );
-        let enhanced = "";
-        for await (const delta of openRouterText(aiRes)) enhanced += delta;
-        return new Response(JSON.stringify({ enhanced: enhanced.trim() || last.content }), {
-          headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" },
-        });
+          ], req.signal as any);
+          const data = await aiRes.json();
+          let enhanced = "";
+          if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) {
+            enhanced = data.candidates[0].content.parts[0].text || "";
+          }
+          return new Response(JSON.stringify({ enhanced: enhanced.trim() || last.content }), {
+            headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" },
+          });
+        } else {
+          const aiRes = await openRouterStream(
+            openRouterKey,
+            [
+              { role: "system", content: "אתה משפר בקשות AI. קבל בקשה קצרה והחזר גרסה משודרגת, מקצועית ומפורטת יותר בעברית." },
+              { role: "user", content: last.content.slice(0, 3000) },
+            ],
+            false,
+            req.signal as any,
+          );
+          let enhanced = "";
+          for await (const delta of openRouterText(aiRes)) enhanced += delta;
+          return new Response(JSON.stringify({ enhanced: enhanced.trim() || last.content }), {
+            headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" },
+          });
+        }
       } catch (error) {
         const result = providerError(error);
         return new Response(JSON.stringify({ error: result.error }), {
@@ -149,14 +207,34 @@ Deno.serve(async (req: Request) => {
     ];
 
     let aiResponse: Response;
-    try {
-      aiResponse = await openRouterStream(openRouterKey, messages, false, req.signal as any);
-    } catch (error) {
-      const result = providerError(error);
-      return new Response(JSON.stringify({ error: result.error }), {
-        status: result.status,
-        headers: { ...corsHeaders, "content-type": "application/json" },
+    if (useGemini) {
+      // For Gemini, we need to send messages in the proper format
+      const geminiMessages = messages.slice(-2); // system + last user
+      const payload = {
+        contents: geminiMessages.map(m => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.content }]
+        })),
+        temperature: 0.7,
+        maxOutputTokens: 1000,
+      };
+      const geminiResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${geminiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: req.signal as any,
       });
+      aiResponse = geminiResp;
+    } else {
+      try {
+        aiResponse = await openRouterStream(openRouterKey, messages, false, req.signal as any);
+      } catch (error) {
+        const result = providerError(error);
+        return new Response(JSON.stringify({ error: result.error }), {
+          status: result.status,
+          headers: { ...corsHeaders, "content-type": "application/json" },
+        });
+      }
     }
 
     const encoder = new TextEncoder();
@@ -166,7 +244,37 @@ Deno.serve(async (req: Request) => {
       async start(controller) {
         const out = (text: string) => { if (open) try { controller.enqueue(encoder.encode(text)); } catch { open = false; } };
         try {
-          for await (const delta of openRouterText(aiResponse)) out(delta);
+          if (useGemini) {
+            const reader = aiResponse.body?.getReader();
+            const decoder = new TextDecoder();
+            let buffer = "";
+            if (!reader) return;
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const lines = buffer.split("\n");
+              buffer = lines.pop() || "";
+              for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed.startsWith("data:")) continue;
+                const data = trimmed.slice(5).trim();
+                if (data === "[DONE]") break;
+                if (!data) continue;
+                try {
+                  const event = JSON.parse(data);
+                  if (event.candidate && event.candidate.content && event.candidate.content.parts) {
+                    const text = event.candidate.content.parts[0].text;
+                    if (text) out(text);
+                  }
+                } catch (e) {
+                  // ignore parse errors
+                }
+              }
+            }
+          } else {
+            for await (const delta of openRouterText(aiResponse)) out(delta);
+          }
         } catch { out("\n\n⚠️ התשובה נקטעה. נסו שוב."); }
         if (open) controller.close();
       },

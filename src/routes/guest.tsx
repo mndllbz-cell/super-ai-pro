@@ -248,7 +248,7 @@ function GuestPage() {
           <Button asChild size="sm" variant="ghost"><Link to="/auth">הרשמה / התחברות</Link></Button>
         </div>
       </header>
-      <div className="bg-secondary/50 px-4 py-2 text-center text-xs text-muted-foreground">
+      <div style={{ backgroundColor: '#dbeafe', color: '#1e3a8a' }} className="px-4 py-2 text-center text-xs">
         מצב התנסות: השיחה לא נשמרת ותימחק ביציאה מהדף. נותרו {Math.max(left, 0)} מתוך {GUEST_MESSAGE_LIMIT} הודעות.
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">

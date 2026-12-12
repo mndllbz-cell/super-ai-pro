@@ -81,8 +81,8 @@ export function ChatComposer({
               aria-pressed={mode === "fast"}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${
                 mode === "fast"
-                  ? "bg-secondary text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? { backgroundColor: "#1d4ed8", color: "#ffffff" }
+                  : { backgroundColor: "#e2e8f0", color: "#0f172a" }
               }`}
             >
               <Zap className="size-3.5 text-primary" />
@@ -95,8 +95,8 @@ export function ChatComposer({
               aria-pressed={mode === "builder"}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${
                 mode === "builder"
-                  ? "bg-gold text-primary-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? { backgroundColor: "#1d4ed8", color: "#ffffff" }
+                  : { backgroundColor: "#e2e8f0", color: "#0f172a" }
               }`}
             >
               <Hammer className="size-3.5" />
@@ -155,7 +155,7 @@ export function ChatComposer({
           }
           aria-label="הודעה ל-SUPER AI"
           rows={2}
-          className="max-h-48 min-h-20 w-full resize-none bg-white px-3 py-2 text-[#0f172a] text-base leading-relaxed outline-hidden placeholder:text-[#64748b] sm:text-lg"
+          style={{ backgroundColor: "#ffffff", color: "#0f172a" }} className="max-h-48 min-h-20 w-full resize-none px-3 py-2 outline-hidden placeholder-text-[#64748b] sm:text-lg"
         />
         <div className="flex items-center justify-between gap-2 px-1 pb-0.5">
           <div className="flex items-center gap-1">
