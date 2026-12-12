@@ -210,6 +210,34 @@ var CalendarCheck2 = createLucideIcon("calendar-check-2", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Calendar = createLucideIcon("calendar", [
+	["path", {
+		d: "M8 2v4",
+		key: "1cmpym"
+	}],
+	["path", {
+		d: "M16 2v4",
+		key: "4m81vk"
+	}],
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "4",
+		rx: "2",
+		key: "1hopcy"
+	}],
+	["path", {
+		d: "M3 10h18",
+		key: "8toen8"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Camera = createLucideIcon("camera", [["path", {
 	d: "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z",
 	key: "18u6gg"
@@ -651,6 +679,26 @@ var Image = createLucideIcon("image", [
 	["path", {
 		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
 		key: "1xmnt7"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Layers = createLucideIcon("layers", [
+	["path", {
+		d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
+		key: "zw3jo"
+	}],
+	["path", {
+		d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
+		key: "1wduqc"
+	}],
+	["path", {
+		d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
+		key: "kqbvx6"
 	}]
 ]);
 /**
@@ -1162,6 +1210,16 @@ var ShieldCheck = createLucideIcon("shield-check", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Shield = createLucideIcon("shield", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Smartphone = createLucideIcon("smartphone", [["rect", {
 	width: "14",
 	height: "20",
@@ -1492,4 +1550,4 @@ var Zap = createLucideIcon("zap", [["path", {
 	key: "1xq2db"
 }]]);
 //#endregion
-export { Copy as $, Minimize2 as A, Image as B, PenLine as C, Music2 as D, Music as E, Maximize2 as F, Gamepad2 as G, History as H, Mail as I, Eye as J, FileText as K, LogOut as L, MicOff as M, MessageSquare as N, Moon as O, Menu as P, Crown as Q, LoaderCircle as R, Play as S, Palette as T, Hammer as U, ImagePlus as V, Globe as W, ExternalLink as X, EyeOff as Y, Download as Z, Share2 as _, VolumeX as a, ChevronRight as at, Presentation as b, User as c, Camera as ct, Terminal as d, ArrowUp as dt, CodeXml as et, Sun as f, ArrowRight as ft, ShieldCheck as g, Smartphone as h, WalletCards as i, ChevronUp as it, Mic as j, Monitor as k, Upload as l, CalendarCheck2 as lt, Sparkles as m, X as n, Circle as nt, Volume2 as o, ChevronDown as ot, Square as p, ArrowLeft as pt, FileImage as q, WandSparkles as r, CircleCheck as rt, UsersRound as s, Check as st, Zap as t, Clapperboard as tt, Trash2 as u, BriefcaseBusiness as ut, ScanLine as v, Pause as w, Plus as x, RotateCcw as y, LayoutTemplate as z };
+export { Download as $, Monitor as A, LayoutTemplate as B, Play as C, Music as D, Palette as E, Menu as F, Hammer as G, Image as H, Maximize2 as I, FileText as J, Globe as K, Mail as L, Mic as M, MicOff as N, Music2 as O, MessageSquare as P, ExternalLink as Q, LogOut as R, Plus as S, Pause as T, ImagePlus as U, Layers as V, History as W, Eye as X, FileImage as Y, EyeOff as Z, ShieldCheck as _, VolumeX as a, CircleCheck as at, RotateCcw as b, User as c, ChevronDown as ct, Terminal as d, Calendar as dt, Crown as et, Sun as f, CalendarCheck2 as ft, Shield as g, ArrowLeft as gt, Smartphone as h, ArrowRight as ht, WalletCards as i, Circle as it, Minimize2 as j, Moon as k, Upload as l, Check as lt, Sparkles as m, ArrowUp as mt, X as n, CodeXml as nt, Volume2 as o, ChevronUp as ot, Square as p, BriefcaseBusiness as pt, Gamepad2 as q, WandSparkles as r, Clapperboard as rt, UsersRound as s, ChevronRight as st, Zap as t, Copy as tt, Trash2 as u, Camera as ut, Share2 as v, PenLine as w, Presentation as x, ScanLine as y, LoaderCircle as z };

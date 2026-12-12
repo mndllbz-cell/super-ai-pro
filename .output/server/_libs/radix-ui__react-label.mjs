@@ -1,5 +1,5 @@
 import { r as __toESM } from "../_runtime.mjs";
-import { y as Primitive } from "./@radix-ui/react-dialog+[...].mjs";
+import { S as Primitive } from "./@radix-ui/react-dialog+[...].mjs";
 import { u as require_react } from "./@floating-ui/react-dom+[...].mjs";
 import { s as require_jsx_runtime } from "./@radix-ui/react-collection+[...].mjs";
 //#region node_modules/@radix-ui/react-label/dist/index.mjs
