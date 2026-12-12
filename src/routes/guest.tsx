@@ -31,7 +31,6 @@ export const Route = createFileRoute("/guest")({
 
 const ERRORS: Record<string, string> = {
   missing_ai_key: "מנוע ה-AI עדיין לא מחובר.",
-  missing_openrouter_key: "חיבור OpenRouter עדיין לא הוגדר.",
   invalid_openrouter_key: "מפתח OpenRouter אינו תקף. יש לעדכן אותו בהגדרות הסודות.",
   openrouter_credits: "חיבור OpenRouter דורש טעינת קרדיטים או מודל חינמי זמין.",
   model_unavailable: "המודל החינמי אינו זמין כרגע. נסו שוב מאוחר יותר.",

@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-CXCudH8Z.js";import{n as t}from"./index-BRXble4G.js";import{t as n}from"./BentoGrid-ULOh51Xa.js";var r=e();function i(){let{t:e}=t();return(0,r.jsx)(`div`,{className:`min-h-screen bg-background text-foreground`,children:(0,r.jsx)(n,{})})}export{i as component};

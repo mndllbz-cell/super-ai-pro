@@ -16,7 +16,7 @@ import { n as array, o as object, r as boolean, s as string, t as _enum } from "
 import { i as extractHtml, n as chatAttachmentSchema, t as MAX_TEXT_FILE_CHARS } from "./studio-Br1nkbQ0.mjs";
 import { n as guestCanSend, t as GUEST_MAX_CHARS } from "./guest-BHSTXfe2.mjs";
 import processModule from "node:process";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-Dj3vodp7.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-C0EV4UOO.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var Toaster$1 = ({ ...props }) => {
@@ -312,7 +312,7 @@ var Route$10 = createFileRoute("/auth")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$7, "component")
 });
-var $$splitComponentImporter$6 = () => import("./guest-DU4ndJp4.mjs");
+var $$splitComponentImporter$6 = () => import("./guest-RVCF0f0r.mjs");
 var Route$9 = createFileRoute("/guest")({
 	head: () => ({ meta: [
 		{ title: "התנסות ללא הרשמה — SUPER AI" },

@@ -11,12 +11,11 @@ import { i as extractHtml, o as messageWithAttachment, r as detectChatCreationIn
 import { i as generateClientImage } from "./image-generation-D9XyaIAi.mjs";
 import { n as ChatMessage, r as ChatWelcome, t as ChatComposer } from "./ChatWelcome-D5_9YWRu.mjs";
 import { n as guestCanSend, t as GUEST_MAX_CHARS } from "./guest-BHSTXfe2.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guest-DU4ndJp4.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guest-RVCF0f0r.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var ERRORS = {
 	missing_ai_key: "מנוע ה-AI עדיין לא מחובר.",
-	missing_openrouter_key: "חיבור OpenRouter עדיין לא הוגדר.",
 	invalid_openrouter_key: "מפתח OpenRouter אינו תקף. יש לעדכן אותו בהגדרות הסודות.",
 	openrouter_credits: "חיבור OpenRouter דורש טעינת קרדיטים או מודל חינמי זמין.",
 	model_unavailable: "המודל החינמי אינו זמין כרגע. נסו שוב מאוחר יותר.",
