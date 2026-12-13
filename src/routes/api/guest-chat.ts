@@ -4,7 +4,6 @@ import { GUEST_MAX_CHARS, GUEST_MESSAGE_LIMIT, guestCanSend } from "@/lib/guest"
 import { chatAttachmentSchema, MAX_TEXT_FILE_CHARS } from "@/lib/chat-attachments";
 import { realtimeContext } from "@/lib/realtime-context";
 import { createClient } from "@/integrations/supabase/client";
-import { openRouterStream, openRouterText, providerError, type OpenRouterMessage } from "@/lib/openrouter";
 import { promptEnhancerInstructions, superAiSystemPrompt } from "@/lib/super-ai-prompt";
 
 const Body = z.object({
@@ -30,8 +29,6 @@ export const Route = createFileRoute("/api/guest-chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const openRouterKey = process.env["OPENROUTER_API_KEY"];
-        if (!openRouterKey) return json(503, "missing_openrouter_key");
         const parsed = Body.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return json(400, "bad_request");
         const msgs = parsed.data.messages;
@@ -42,51 +39,28 @@ export const Route = createFileRoute("/api/guest-chat")({
         const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
         if (throttled(ip)) return json(429, "rate_limit");
 
-        // Determine if user is admin for model override
-        let modelOverride: typeof OPENROUTER_TEXT_MODELS | undefined = undefined;
-        const authHeader = request.headers.get("authorization");
-        if (authHeader?.startsWith("Bearer ")) {
-          try {
-            const userData = await supabase.auth.getUser(authHeader.slice(7));
-            if (!userData.error && userData.data.user) {
-              const { data: adminRole } = await supabase
-                .from("user_roles")
-                .select("role")
-                .eq("user_id", userData.data.user.id)
-                .eq("role", "admin")
-                .maybeSingle();
-              if (adminRole?.role === "admin") {
-                // Admin can use any model, but we still use the free tier list
-                modelOverride = OPENROUTER_TEXT_MODELS;
-              }
-            }
-          } catch {}
-        }
+        // Note: Model override removed - using built-in Cloudflare Workers AI
 
         if (parsed.data.enhanceOnly) {
           try {
             const target = parsed.data.targetKind ?? (parsed.data.mode === "builder" ? "builder" : "chat");
-            const aiRes = await openRouterStream(
-              openRouterKey,
-              [
+            const aiResult = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+              messages: [
                 { role: "system", content: promptEnhancerInstructions(target) },
                 { role: "user", content: last.content.slice(0, 3000) },
               ],
-              false,
-              request.signal,
-              modelOverride,
-            );
-            let enhanced = "";
-            for await (const delta of openRouterText(aiRes)) enhanced += delta;
+              temperature: 0.7,
+              max_tokens: 1000,
+            });
+            const enhanced = aiResult.text || last.content;
             return Response.json({ enhanced: enhanced.trim() || last.content }, { headers: { "cache-control": "no-store" } });
           } catch (error) {
-            const result = providerError(error);
-            return json(result.status, result.error);
+            return json(500, "ai_error");
           }
         }
 
         const attachment = parsed.data.attachment;
-        let latest: OpenRouterMessage["content"] = last.content;
+        let latest: string = last.content;
         if (attachment?.kind === "image") latest = [
           { type: "text", text: last.content },
           { type: "image_url", image_url: { url: attachment.data } },
@@ -97,15 +71,25 @@ export const Route = createFileRoute("/api/guest-chat")({
         ];
         const systemPrompt = superAiSystemPrompt(true, parsed.data.mode === "builder");
         const instructions = `${systemPrompt}\n\n${await realtimeContext(last.content, process.env["TAVILY_API_KEY"])}`;
-        const messages: OpenRouterMessage[] = [
+        const messages: Array<{ role: string; content: string }> = [
           { role: "system", content: instructions },
           ...msgs.slice(0, -1),
           { role: "user", content: latest },
         ];
 
         let aiResponse: Response;
-        try { aiResponse = await openRouterStream(openRouterKey, messages, Boolean(attachment), request.signal); }
-        catch (error) { const result = providerError(error); return json(result.status, result.error); }
+        try {
+          const aiResult = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+            messages: messages,
+            temperature: 0.7,
+            max_tokens: 1000,
+          });
+          aiResponse = new Response(aiResult.text ?? "", {
+            headers: { "content-type": "text/plain; charset=utf-8" },
+          });
+        } catch (error) {
+          return json(500, "ai_error");
+        }
         const encoder = new TextEncoder();
         let open = true;
         const body = new ReadableStream<Uint8Array>({
@@ -113,7 +97,7 @@ export const Route = createFileRoute("/api/guest-chat")({
           async start(controller) {
             const out = (text: string) => { if (open) try { controller.enqueue(encoder.encode(text)); } catch { open = false; } };
             try {
-              for await (const delta of openRouterText(aiResponse)) out(delta);
+              const aiText = await aiResponse.text(); out(aiText);
             } catch { out("\n\n⚠️ התשובה נקטעה. נסו שוב."); }
             if (open) controller.close();
           },

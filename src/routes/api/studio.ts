@@ -3,7 +3,6 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import { canUseAdvancedTool, planOf } from "@/lib/plans";
-import { openRouterStream, openRouterText, providerError, type OpenRouterMessage } from "@/lib/openrouter";
 import { generatedJson, musicScript, videoScript } from "@/lib/creation-content";
 import { extractHtml } from "@/lib/studio";
 import { promptEnhancerInstructions } from "@/lib/super-ai-prompt";
@@ -35,7 +34,6 @@ export const Route = createFileRoute("/api/studio")({
       POST: async ({ request }) => {
         const url = process.env["SUPABASE_URL"];
         const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-        const openRouterKey = process.env["OPENROUTER_API_KEY"];
         if (!url || !key) return json(500, "missing_backend");
         const auth = request.headers.get("authorization");
         if (!auth?.startsWith("Bearer ")) return json(401, "unauthorized");
@@ -46,50 +44,23 @@ export const Route = createFileRoute("/api/studio")({
         const parsed = Body.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return json(400, "bad_request");
         const { kind, prompt, size, existingHtml, imageData, targetKind, autoFix } = parsed.data;
-        if (kind !== "image" && !openRouterKey) return json(503, "missing_openrouter_key");
 
         if (kind === "enhance") {
-          // Determine if user is admin for model override
-          let modelOverride: typeof OPENROUTER_TEXT_MODELS | undefined = undefined;
-          const authHeader = request.headers.get("authorization");
-          if (authHeader?.startsWith("Bearer ")) {
-            try {
-              const supa = createClient<Database>(url, key, {
-                global: { headers: { Authorization: auth } },
-                auth: { persistSession: false, autoRefreshToken: false },
-              });
-              const { data: userData } = await supa.auth.getUser(auth.slice(7));
-              if (!userData.error && userData.data.user) {
-                const { data: adminRole } = await supabase
-                  .from("user_roles")
-                  .select("role")
-                  .eq("user_id", userData.data.user.id)
-                  .eq("role", "admin")
-                  .maybeSingle();
-                if (adminRole?.role === "admin") {
-                  modelOverride = OPENROUTER_TEXT_MODELS;
-                }
-              }
-            } catch {}
-          }
+          // Note: Model override removed - using built-in Cloudflare Workers AI
 
           try {
-            const aiRes = await openRouterStream(
-              openRouterKey!,
-              [
+            const aiResult = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+              messages: [
                 { role: "system", content: promptEnhancerInstructions(targetKind ?? "builder") },
                 { role: "user", content: prompt },
               ],
-              false,
-              request.signal,
-              modelOverride,
-            );
-            let enhanced = "";
-            for await (const delta of openRouterText(aiRes)) enhanced += delta;
+              temperature: 0.7,
+              max_tokens: 1000,
+            });
+            const enhanced = aiResult.text || prompt;
             return Response.json({ type: "enhanced", enhanced: enhanced.trim() || prompt }, { headers: { "cache-control": "no-store" } });
           } catch (error) {
-            const result = providerError(error);
-            return json(result.status, result.error);
+            return json(500, "ai_error");
           }
         }
 
@@ -124,17 +95,15 @@ export const Route = createFileRoute("/api/studio")({
                   { type: "image_url", image_url: { url: attachedImage } },
                 ]
               : userText;
-            const response = await openRouterStream(
-              openRouterKey!,
-              [
+            const aiResult = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+              messages: [
                 { role: "system", content: instructions },
                 { role: "user", content: userContent },
               ],
-              Boolean(attachedImage),
-              request.signal,
-            );
-            let full = "";
-            for await (const delta of openRouterText(response)) full += delta;
+              temperature: 0.7,
+              max_tokens: 1000,
+            });
+            let full = aiResult.text || "";
             if (!full.trim()) throw new Error("empty_generation");
             return full;
           }

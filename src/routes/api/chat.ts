@@ -5,7 +5,6 @@ import type { Database } from "@/integrations/supabase/types";
 import { canSendMessage, planOf } from "@/lib/plans";
 import { chatAttachmentSchema } from "@/lib/chat-attachments";
 import { realtimeContext } from "@/lib/realtime-context";
-import { openRouterStream, openRouterText, providerError, type OpenRouterMessage } from "@/lib/openrouter";
 import { superAiSystemPrompt } from "@/lib/super-ai-prompt";
 
 const Body = z.object({ conversationId: z.string().uuid().optional(), message: z.string().trim().min(1).max(60000), attachment: chatAttachmentSchema.optional(), mode: z.enum(["fast", "builder"]).optional() });
@@ -17,9 +16,7 @@ export const Route = createFileRoute("/api/chat")({
       POST: async ({ request }) => {
         const url = process.env["SUPABASE_URL"];
         const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-        const openRouterKey = process.env["OPENROUTER_API_KEY"];
         if (!url || !key) return json(500, "missing_backend");
-        if (!openRouterKey) return json(503, "missing_openrouter_key");
         const auth = request.headers.get("authorization");
         if (!auth?.startsWith("Bearer ")) return json(401, "unauthorized");
         const supabase = createClient<Database>(url, key, { global: { headers: { Authorization: auth } }, auth: { persistSession: false, autoRefreshToken: false } });
@@ -62,44 +59,32 @@ export const Route = createFileRoute("/api/chat")({
         const { error: insErr } = await supabase.from("messages").insert({ conversation_id: conversationId, user_id: userId, role: "user", content: message });
         if (insErr) return json(500, "db_error");
 
-        let latest: OpenRouterMessage["content"] = message;
+        let latest: string = message;
         if (attachment?.kind === "image") latest = [{ type: "text", text: message }, { type: "image_url", image_url: { url: attachment.data } }];
         if (attachment?.kind === "file") latest = [{ type: "text", text: message }, { type: "file", file: { filename: attachment.name, file_data: `data:application/pdf;base64,${attachment.data}` } }];
         const systemPrompt = superAiSystemPrompt(false, mode === "builder");
         const instructions = `${systemPrompt}\n\n${await realtimeContext(message, process.env["TAVILY_API_KEY"])}`;
-        const messages: OpenRouterMessage[] = [
+        const messages: Array<{ role: string; content: string }> = [
           { role: "system", content: instructions },
           ...history.map((item) => ({ role: item.role as "user" | "assistant", content: item.content })),
           { role: "user", content: latest },
         ];
 
-        // Determine if user is admin for model override
-        let modelOverride: typeof OPENROUTER_TEXT_MODELS | undefined = undefined;
-        const authHeader = request.headers.get("authorization");
-        if (authHeader?.startsWith("Bearer ")) {
-          try {
-            const supa = createClient<Database>(url, key, {
-              global: { headers: { Authorization: auth } },
-              auth: { persistSession: false, autoRefreshToken: false },
-            });
-            const { data: userData } = await supa.auth.getUser(auth.slice(7));
-            if (!userData.error && userData.data.user) {
-              const { data: adminRole } = await supabase
-                .from("user_roles")
-                .select("role")
-                .eq("user_id", userData.data.user.id)
-                .eq("role", "admin")
-                .maybeSingle();
-              if (adminRole?.role === "admin") {
-                modelOverride = OPENROUTER_TEXT_MODELS;
-              }
-            }
-          } catch {}
-        }
+        // Note: Model override removed - using built-in Cloudflare Workers AI
 
         let aiResponse: Response;
-        try { aiResponse = await openRouterStream(openRouterKey, messages, Boolean(attachment), request.signal, modelOverride); }
-        catch (error) { const result = providerError(error); return json(result.status, result.error); }
+        try {
+          const aiResult = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+            messages: messages,
+            temperature: 0.7,
+            max_tokens: 1000,
+          });
+          aiResponse = new Response(aiResult.text ?? "", {
+            headers: { "content-type": "text/plain; charset=utf-8" },
+          });
+        } catch (error) {
+          return json(500, "ai_error");
+        }
         const encoder = new TextEncoder();
         const convId = conversationId;
         let connected = true;
@@ -108,7 +93,7 @@ export const Route = createFileRoute("/api/chat")({
           async start(controller) {
             let full = "";
             const deliver = (text: string) => { if (!connected) return; try { controller.enqueue(encoder.encode(text)); } catch { connected = false; } };
-            try { for await (const delta of openRouterText(aiResponse)) { full += delta; deliver(delta); } }
+            try { const aiText = await aiResponse.text(); full += aiText; deliver(aiText); }
             catch { deliver("\n\n⚠️ התשובה נקטעה בגלל תקלה. נסו לשלוח שוב."); }
             if (full.trim()) {
               const { error: saveError } = await supabase.from("messages").insert({ conversation_id: convId, user_id: userId, role: "assistant", content: full });
