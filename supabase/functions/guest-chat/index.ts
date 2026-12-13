@@ -227,7 +227,7 @@ Deno.serve(async (req: Request) => {
       aiResponse = geminiResp;
     } else {
       try {
-        aiResponse = await openRouterStream(openRouterKey, messages, false, req.signal as any);
+        aiResponse = await openRouterStream(openRouterKey, messages, false, false, req.signal as any);
       } catch (error) {
         const result = providerError(error);
         return new Response(JSON.stringify({ error: result.error }), {

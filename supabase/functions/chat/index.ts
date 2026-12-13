@@ -144,7 +144,7 @@ Deno.serve(async (req: Request) => {
 
     let aiResponse: Response;
     try {
-      aiResponse = await openRouterStream(openRouterKey, messages, false);
+      aiResponse = await openRouterStream(openRouterKey, messages, false, false);
     } catch (error) {
       const result = providerError(error);
       return new Response(JSON.stringify({ error: result.error }), {

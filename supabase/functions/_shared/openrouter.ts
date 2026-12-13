@@ -4,6 +4,7 @@ export type OpenRouterMessage = {
 };
 
 export const OPENROUTER_TEXT_MODELS = ["openrouter/free"];
+export const OPENROUTER_ONLINE_MODELS = ["openrouter/free:online"];
 export const OPENROUTER_MULTIMODAL_MODEL = "meta/muse-ember-1.1:free";
 
 export class ProviderError extends Error {
@@ -18,13 +19,14 @@ export async function openRouterStream(
   apiKey: string,
   messages: OpenRouterMessage[],
   multimodal = false,
+  online = false,
   signal?: AbortSignal
 ): Promise<Response> {
   const payload: Record<string, unknown> = { messages, stream: true };
   if (multimodal) {
     payload["model"] = OPENROUTER_MULTIMODAL_MODEL;
     payload["plugins"] = [{ id: "file-parser", pdf: { engine: "pdf-text" } }];
-  } else payload["models"] = OPENROUTER_TEXT_MODELS;
+  } else payload["models"] = online ? OPENROUTER_ONLINE_MODELS : OPENROUTER_TEXT_MODELS;
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
